@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<!-- === НАЧАЛО БЛОКА 1 ИЗ 25: ШАПКА ДОКУМЕНТА, ПОДКЛЮЧЕНИЕ VK BRIDGE, ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ === -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Панда и Коты — Китайский HSK 1 | Panda & Cats HSK 1</title>
+<script src="https://unpkg.com"></script>
+<style>
+  :root {
+    --bg-cream: #FFFDF7;
+    --card-bg: #FFFFFF;
+    --border-soft: #E5E0D5;
+    --green-main: #58CC02;
+    --green-dark: #46A302;
+    --orange-main: #FF9600;
+    --orange-dark: #CC7800;
+    --blue-main: #1CB0F6;
+    --blue-dark: #1899D6;
+    --purple-main: #CE82FF;
+    --purple-dark: #A55EEA;
+    --vk-main: #0077FF;
+    --vk-dark: #0055CC;
+    --text-dark: #3C3C3C;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  input, textarea, .selectable { -webkit-user-select: text; user-select: text; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    padding: calc(10px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-cream);
+    background-image: radial-gradient(#DCE8D2 1.6px, transparent 1.6px);
+    background-size: 22px 22px;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .app { width: 100%; max-width: 460px; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+  }
+  @keyframes duoBreathe {
+    0%, 100% { transform: translateY(0px) scale(1, 1) rotate(0deg); }
+    50% { transform: translateY(-3px) scale(1.03, 0.98) rotate(1.2deg); }
+  }
+  @keyframes duoBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95%, 97% { transform: scaleY(0.08); }
+  }
+  @keyframes duoEarWiggle {
+    0%, 84%, 100% { transform: rotate(0deg); }
+    89% { transform: rotate(-8deg); }
+    94% { transform: rotate(5deg); }
+  }
+  @keyframes duoHappyJump {
+    0% { transform: translateY(0) scale(1, 1); }
+    25% { transform: translateY(3px) scale(1.12, 0.88); }
+    55% { transform: translateY(-14px) scale(0.94, 1.08); }
+    80% { transform: translateY(2px) scale(1.04, 0.96); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+  @keyframes duoSadSlump {
+    0% { transform: translateY(0) rotate(0deg); }
+    30% { transform: translateY(4px) rotate(-6deg) scale(0.96); }
+    65% { transform: translateY(3px) rotate(5deg) scale(0.97); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes scooterBounce {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2.5px) rotate(-2deg); }
+  }
+  @keyframes puffSmoke {
+    0% { opacity: 0.75; transform: translate(0, 0) scale(0.6); }
+    100% { opacity: 0; transform: translate(-14px, -6px) scale(1.4); }
+  }
+  .shake { animation: shake 0.3s ease; }
+  .duo-char {
+    display: inline-block; vertical-align: middle; overflow: visible;
+    animation: duoBreathe 3s ease-in-out infinite; transform-origin: bottom center;
+    filter: drop-shadow(0 5px 8px rgba(45, 30, 18, 0.18)); cursor: pointer; transition: transform 0.15s ease;
+  }
+  .duo-char:active { transform: scale(0.94); }
+  .duo-blink { animation: duoBlink 4.2s infinite; transform-origin: center; }
+  .duo-ear-l { animation: duoEarWiggle 4.8s ease-in-out infinite; transform-origin: 32px 38px; }
+  .duo-ear-r { animation: duoEarWiggle 5.3s ease-in-out infinite reverse; transform-origin: 68px 38px; }
+  .duo-char.happy { animation: duoHappyJump 0.65s cubic-bezier(0.28, 0.84, 0.42, 1); }
+  .duo-char.sad { animation: duoSadSlump 0.55s ease; }
+  .scooter-ride { animation: scooterBounce 0.45s ease-in-out infinite; }
+  .smoke-puff { animation: puffSmoke 0.9s ease-out infinite; }
+/* === КОНЕЦ БЛОКА 1 ИЗ 25 === */
+
+/* === НАЧАЛО БЛОКА 2 ИЗ 25: СТИЛИ КАРТОЧЕК МЕНЮ, ПРОГРЕССА, ЛАВКИ УСИЛЕНИЙ И СЕТКИ УРОВНЕЙ === */
+  .card {
+    background: var(--card-bg);
+    border: 2px solid var(--border-soft);
+    border-bottom: 6px solid var(--border-soft);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(60, 60, 60, 0.06);
+    margin-bottom: 12px;
+  }
+  .top-utility-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  .lang-pill {
+    background: #FFF3E0;
+    border: 2px solid #FFCC80;
+    border-bottom: 3px solid #FFB74D;
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #E65100;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lang-pill:active { transform: translateY(2px); border-bottom-width: 1px; }
+
+  .hero-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  h1 { margin: 0; font-size: 24px; font-weight: 900; text-align: center; color: #E65100; line-height: 1.15; }
+  .subtitle { text-align: center; font-size: 13px; font-weight: 700; color: #795548; margin-bottom: 10px; }
+
+  .top-stats {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFF3E0; border: 2px solid #FFE0B2;
+    padding: 8px 10px; border-radius: 16px;
+    font-weight: 800; font-size: 13px; margin-bottom: 10px; gap: 4px;
+  }
+  .progress-wrap {
+    background: #F1F8E9; border: 2px solid #C5E1A5;
+    border-radius: 14px; padding: 8px 12px; margin-bottom: 8px;
+  }
+  .progress-wrap.daily-goal {
+    background: #E3F2FD; border-color: #90CAF9; margin-bottom: 10px;
+  }
+  .progress-top {
+    display: flex; justify-content: space-between; font-size: 12px;
+    font-weight: 800; color: #33691E; margin-bottom: 5px;
+  }
+  .progress-wrap.daily-goal .progress-top { color: #0D47A1; }
+  .progress-bar-bg { height: 10px; background: #DCEDC8; border-radius: 8px; overflow: hidden; }
+  .progress-wrap.daily-goal .progress-bar-bg { background: #BBDEFB; }
+  .progress-bar-fill {
+    height: 100%; width: 0%; background: var(--green-main);
+    border-radius: 8px; transition: width 0.4s ease;
+  }
+  .progress-wrap.daily-goal .progress-bar-fill { background: var(--blue-main); }
+
+  .shop-box {
+    background: #FFF8E1; border: 2px solid #FFE082;
+    border-radius: 16px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .shop-title { font-size: 13px; font-weight: 800; color: #8D6E63; margin-bottom: 8px; }
+  .shop-row { display: flex; gap: 8px; }
+  .shop-btn {
+    flex: 1; background: #FFF; border: 2px solid #FFCC80; border-bottom: 4px solid #FFB74D;
+    border-radius: 14px; padding: 8px 6px; font-size: 12px; font-weight: 800;
+    color: #4E342E; cursor: pointer; transition: transform 0.08s, border-bottom-width 0.08s;
+  }
+  .shop-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+  #boost-status { font-size: 11px; font-weight: 700; color: #6D4C41; margin-top: 6px; }
+
+  .btn {
+    width: 100%; padding: 12px; border: none; border-radius: 16px;
+    font-size: 15px; font-weight: 800; cursor: pointer; color: #FFF;
+    border-bottom: 4px solid rgba(0,0,0,0.22);
+    transition: transform 0.08s, border-bottom-width 0.08s;
+    display: inline-block; text-align: center; text-decoration: none;
+  }
+  .btn:active { transform: translateY(3px); border-bottom-width: 1px; }
+  .btn-small { padding: 9px 10px; font-size: 13px; }
+  .btn-purple { background: #8E44AD; border-bottom-color: #6C3483; }
+  .btn-blue { background: var(--blue-main); border-bottom-color: var(--blue-dark); }
+  .btn-orange { background: var(--orange-main); border-bottom-color: var(--orange-dark); }
+  .btn-green { background: var(--green-main); border-bottom-color: var(--green-dark); }
+  .btn-gray { background: #ECEFF1; color: #37474F; border-bottom-color: #CFD8DC; }
+  .btn-vk-tutor {
+    background: linear-gradient(135deg, var(--vk-main), var(--vk-dark));
+    border-bottom-color: #003D99;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 119, 255, 0.24);
+  }
+  .btn-vk-share {
+    background: #E5F1FF;
+    color: var(--vk-dark);
+    border: 2px solid #99C7FF;
+    border-bottom: 4px solid #66ACFF;
+    margin-top: 8px;
+  }
+
+  .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .levels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .lvl-card {
+    background: #FAFAFA; border: 2px solid #E0E0E0; border-bottom: 4px solid #BDBDBD;
+    border-radius: 16px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .lvl-card.done { border-color: #81C784; border-bottom-color: #4CAF50; background: #F1F8E9; }
+  .lvl-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: #E65100; }
+  .lvl-card.done .lvl-top { color: #2E7D32; }
+  .lvl-name { font-size: 14px; font-weight: 800; color: #212121; margin: 4px 0 8px; }
+  .lvl-actions { display: flex; gap: 6px; }
+  .lvl-play {
+    flex: 2; background: var(--orange-main); color: #FFF; border: none;
+    border-bottom: 3px solid var(--orange-dark); border-radius: 10px;
+    padding: 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .lvl-study {
+    flex: 1; background: #E3F2FD; color: #1565C0; border: 1px solid #90CAF9;
+    border-bottom: 3px solid #64B5F6; border-radius: 10px; padding: 6px;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+/* === КОНЕЦ БЛОКА 2 ИЗ 25 === */
+
+/* === НАЧАЛО БЛОКА 3 ИЗ 25: СТИЛИ ТРАССЫ, КОНСТРУКТОРА ФРАЗ, МОДАЛКИ И ЗАКРЫТИЕ HEAD === */
+  .backup-contact { margin-top: 8px; font-size: 12px; color: #5D4037; text-align: center; line-height: 1.5; }
+  .backup-contact a { color: #0077FF; font-weight: 800; text-decoration: underline; }
+  .backup-mail { font-weight: 800; color: #2D241E; }
+
+  .hud {
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 800; font-size: 14px; margin-bottom: 8px;
+  }
+  .track {
+    position: relative; height: 74px; background: linear-gradient(180deg, #E3F6FF 0%, #E8F5E9 65%, #C8E6C9 100%);
+    border-radius: 22px; border: 2px solid #A5D6A7; margin-bottom: 10px; overflow: hidden;
+  }
+  .track-road {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 18px;
+    background: #8D6E63; border-top: 2px dashed #FFE082;
+  }
+  .runner { position: absolute; bottom: 8px; display: flex; align-items: flex-end; transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1); z-index: 2; }
+  .finish-flag { position: absolute; right: 10px; bottom: 12px; font-size: 28px; z-index: 1; }
+  .timer-wrap { height: 10px; background: #ECEFF1; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+  .timer-bar { height: 100%; width: 100%; background: #FF7043; transition: width 0.1s linear; }
+
+  .duel-stage {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFF8E1; border: 2px solid #FFE082; border-radius: 18px;
+    padding: 8px 14px; margin-bottom: 10px;
+  }
+  .duel-side { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .duel-label { font-size: 11px; font-weight: 800; color: #795548; }
+
+  .q-card {
+    background: #FFF3E0; border: 2px solid #FFE0B2; border-bottom: 4px solid #FFCC80;
+    border-radius: 18px; padding: 14px 12px; text-align: center; margin-bottom: 10px; cursor: pointer;
+  }
+  .q-word { font-size: 32px; font-weight: 900; color: #BF360C; margin-bottom: 4px; }
+  .q-hint { font-size: 14px; font-weight: 700; color: #6D4C41; }
+
+  .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt-btn {
+    background: #FFF; border: 2px solid #E0E0E0; border-bottom: 4px solid #BDBDBD;
+    border-radius: 16px; padding: 13px 8px; font-size: 15px; font-weight: 800;
+    cursor: pointer; text-align: center; transition: transform 0.08s;
+  }
+  .opt-btn:active { transform: translateY(2px); }
+  .opt-btn.correct { background: #C8E6C9; border-color: #2E7D32; border-bottom-color: #1B5E20; }
+  .opt-btn.wrong { background: #FFCDD2; border-color: #C62828; border-bottom-color: #8E0000; }
+  .hz-big { display: block; font-size: 22px; font-weight: 900; }
+  .py-sub { display: block; font-size: 12px; font-weight: 700; color: #616161; margin-top: 2px; }
+
+  .study-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .study-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #FFF8E1; border: 2px solid #FFE082; border-bottom: 4px solid #FFD54F;
+    border-radius: 14px; padding: 10px 12px; cursor: pointer;
+  }
+  .study-hz { font-size: 22px; font-weight: 900; color: #BF360C; }
+  .study-py { font-size: 13px; font-weight: 700; color: #795548; }
+  .study-ru { font-size: 15px; font-weight: 800; color: #2D241E; text-align: right; }
+
+  .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .cat-card {
+    background: #F5F5F5; border: 2px solid #E0E0E0; border-bottom: 4px solid #BDBDBD;
+    border-radius: 16px; padding: 12px 8px; text-align: center;
+  }
+  .cat-card.unlocked { background: #FFF8E1; border-color: #FFB300; border-bottom-color: #FF8F00; cursor: pointer; }
+  .cat-ava { min-height: 82px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .cat-name { font-weight: 900; font-size: 14px; margin: 4px 0; }
+  .cat-phrase { font-size: 12px; color: #5D4037; line-height: 1.35; }
+
+  .build-slot-area {
+    min-height: 62px; background: #FFF8E1; border: 2px dashed #FFB74D;
+    border-radius: 16px; padding: 10px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  }
+  .build-pool-area {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;
+  }
+  .tile-btn {
+    background: #FFF; border: 2px solid #90CAF9; border-bottom: 4px solid #42A5F5;
+    border-radius: 14px; padding: 8px 12px; font-size: 18px; font-weight: 900;
+    color: #1565C0; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  }
+  .tile-btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+  .tile-btn.in-slot { background: #E8F5E9; border-color: #81C784; border-bottom-color: #4CAF50; color: #2E7D32; }
+  .tile-btn.used { opacity: 0.32; pointer-events: none; }
+  .tile-py { font-size: 11px; font-weight: 700; color: #546E7A; }
+
+  .gram-item {
+    background: #F1F8E9; border-left: 4px solid var(--green-main);
+    border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-size: 13px; line-height: 1.4;
+  }
+  .gram-item i { color: #BF360C; font-style: normal; font-weight: 800; }
+
+  .end-box { text-align: center; }
+  .end-emoji { font-size: 46px; margin-bottom: 4px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .end-stars { font-size: 28px; margin-bottom: 6px; letter-spacing: 4px; }
+  #unlocked-banner {
+    background: #FFF8E1; border: 2px solid #FFB300; border-radius: 14px;
+    padding: 10px; margin: 10px 0; font-size: 14px;
+  }
+  #mistakes-box {
+    background: #FFEBEE; border: 2px solid #FFCDD2; border-radius: 14px; padding: 10px;
+    margin: 10px 0; text-align: left; font-size: 13px; line-height: 1.5;
+  }
+  .save-row { display: flex; gap: 6px; margin-top: 10px; }
+  .footer-links { text-align: center; margin-top: 10px; font-size: 12px; }
+  .link-btn { background: none; border: none; color: #795548; text-decoration: underline; cursor: pointer; font-size: 12px; }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    z-index: 999; justify-content: center; align-items: center; padding: 14px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-card {
+    background: #FFF; border: 2px solid var(--border-soft); border-bottom: 6px solid var(--border-soft);
+    border-radius: 22px; padding: 18px; width: 100%; max-width: 400px; max-height: 85vh; overflow-y: auto;
+  }
+  .modal-title { font-size: 18px; font-weight: 900; color: #E65100; margin-bottom: 8px; text-align: center; }
+  .modal-text { font-size: 14px; color: #3C3C3C; line-height: 1.45; margin-bottom: 12px; }
+  .modal-input {
+    width: 100%; padding: 10px; border: 2px solid #FFCC80; border-radius: 12px;
+    font-size: 13px; margin-bottom: 12px; font-family: monospace;
+  }
+  .modal-btns { display: flex; gap: 8px; }
+</style>
+</head>
+<!-- === КОНЕЦ БЛОКА 3 ИЗ 25 === */
+
+<!-- === НАЧАЛО БЛОКА 4 ИЗ 25: HTML-РАЗМЕТКА ГЛАВНОГО МЕНЮ (С КНОПКОЙ ВК) И ЭКРАНА СЛОВАРЯ === -->
+<body>
+<div class="app">
+
+  <div id="menu-screen" class="screen active">
+    <div class="card">
+      <div class="top-utility-bar">
+        <button id="lang-toggle-btn" class="lang-pill" title="Switch Language / Сменить язык">🌐 RU / EN</button>
+        <button id="fullscreen-toggle-btn" class="lang-pill" title="Fullscreen / На весь экран">⛶</button>
+      </div>
+
+      <div class="hero-head">
+        <span id="hero-panda-icon" title="Нажми на панду!">🐼</span>
+        <div>
+          <h1 id="t-app-title">Панда и Коты</h1>
+          <div id="t-app-sub" class="subtitle" style="margin-bottom:0;">Полный курс HSK 1 (152 слова) • Доставь пельмени!</div>
+        </div>
+      </div>
+
+      <div class="top-stats" style="margin-top:10px;">
+        <span>🔥 <span id="streak-txt">1</span> <span id="t-days-unit">дн.</span></span>
+        <span>🪙 <span id="coins-txt">0</span></span>
+        <span>⭐ <span id="stars-badge">0/57</span></span>
+        <span>🐈 <span id="cats-badge">0/19</span></span>
+        <button id="music-toggle-menu" class="btn btn-gray btn-small" style="width:auto; padding:6px 9px;">🔇</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="t-progress-label">📚 Изучено слов HSK 1</span>
+          <span id="words-progress-txt">0 / 152</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="words-progress-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="progress-wrap daily-goal">
+        <div class="progress-top">
+          <span id="t-daily-goal-label">🎯 Цель дня (+30 🪙)</span>
+          <span id="daily-goal-txt">0 / 10</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="daily-goal-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="shop-box">
+        <div id="t-shop-title" class="shop-title">🛒 Лавка усилений (на 1 раунд):</div>
+        <div class="shop-row">
+          <button id="buy-milk" class="shop-btn">🥛 Молоко (15 🪙)</button>
+          <button id="buy-time" class="shop-btn">⏳ +5 сек (15 🪙)</button>
+        </div>
+        <div id="boost-status">Усиления не куплены</div>
+      </div>
+
+      <div class="mode-row">
+        <button id="btn-daily-start" class="btn btn-purple btn-small">📅 <span id="t-daily-btn">Слово дня</span> (<span id="daily-best-txt">0</span>)</button>
+        <button id="btn-mix-start" class="btn btn-blue btn-small">🎲 <span id="t-mix-btn">Микс HSK 1</span></button>
+      </div>
+      <div class="mode-row">
+        <button id="hardcore-toggle" class="btn btn-gray btn-small">🔥 Хардкор: ВЫКЛ</button>
+        <button id="btn-album-start" class="btn btn-orange btn-small">📖 <span id="t-album-btn">Альбом котов</span></button>
+      </div>
+      <div class="mode-row">
+        <button id="btn-builder-start" class="btn btn-green btn-small">🧩 <span id="t-builder-btn">Сборка фраз</span></button>
+        <button id="btn-grammar-start" class="btn btn-gray btn-small">📘 <span id="t-grammar-btn">Грамматика HSK 1</span></button>
+      </div>
+
+      <div id="levels-grid" class="levels-grid"></div>
+
+      <a id="vk-tutor-menu" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-vk-tutor">🎓 Учить китайский с автором</a>
+      <button id="btn-vk-invite-menu" class="btn btn-vk-share">📣 Пригласить друзей ВКонтакте</button>
+      <div class="backup-contact">
+        <span id="t-mail-label">Почта для связи:</span> <span class="backup-mail selectable">nikolayw@bk.ru</span>
+      </div>
+
+      <div class="save-row">
+        <button id="btn-export-save" class="btn btn-gray btn-small">💾 <span id="t-save-code">Код</span></button>
+        <button id="btn-import-save" class="btn btn-gray btn-small">📥 <span id="t-load-code">Ввести</span></button>
+        <button id="btn-reset-save" class="btn btn-gray btn-small">🗑 <span id="t-reset-code">Сброс</span></button>
+      </div>
+      <div class="footer-links">
+        <button id="btn-privacy" class="link-btn">Политика конфиденциальности и о приложении</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="study-screen" class="screen">
+    <div class="card">
+      <h1 id="study-title">📖 Словарь уровня</h1>
+      <div id="t-study-sub" class="subtitle">Нажми на карточку, чтобы услышать произношение</div>
+      <div id="study-list" class="study-list"></div>
+      <button id="btn-study-play" class="btn btn-orange" style="margin-bottom:8px;">🛵 Начать доставку!</button>
+      <button id="btn-back-study" class="btn btn-gray">← В главное меню</button>
+    </div>
+  </div>
+<!-- === КОНЕЦ БЛОКА 4 ИЗ 25 === -->
+
+<!-- === НАЧАЛО БЛОКА 5 ИЗ 25: HTML-РАЗМЕТКА ЭКРАНОВ ИГРЫ, АЛЬБОМА, КОНСТРУКТОРА, ФИНИША И МОДАЛКИ === -->
+  <div id="game-screen" class="screen">
+    <div class="card" id="game-card">
+      <div class="hud">
+        <button id="btn-back-game" class="btn btn-gray btn-small" style="width:auto;">← Меню</button>
+        <span><span id="t-round-label">Раунд:</span> <span id="round-txt">1/8</span></span>
+        <span><span id="t-score-label">Очки:</span> <span id="score-txt">0</span> (<span id="combo-txt">x0</span>)</span>
+        <button id="music-toggle-game" class="btn btn-gray btn-small" style="width:auto;">🔇</button>
+      </div>
+
+      <div class="track">
+        <div class="track-road"></div>
+        <div id="cat-runner" class="runner" style="left:0%;">🐈</div>
+        <div id="panda-runner" class="runner" style="left:10%;">🐼🛵</div>
+        <div class="finish-flag">🏠</div>
+      </div>
+
+      <div class="timer-wrap"><div id="time-bar" class="timer-bar"></div></div>
+
+      <div class="duel-stage">
+        <div class="duel-side">
+          <div id="duel-cat-box">🐈</div>
+          <span id="t-duel-cat" class="duel-label">Кот-перехватчик</span>
+        </div>
+        <div style="font-size:22px; font-weight:900; color:#FF9600;">⚡ VS ⚡</div>
+        <div class="duel-side">
+          <div id="duel-panda-box">🐼</div>
+          <span id="t-duel-panda" class="duel-label">Курьер Панда</span>
+        </div>
+      </div>
+
+      <div id="q-card-box" class="q-card">
+        <div id="question-word" class="q-word">你好</div>
+        <div id="question-hint" class="q-hint">nǐ hǎo</div>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+    </div>
+  </div>
+
+  <div id="album-screen" class="screen">
+    <div class="card">
+      <h1>📖 <span id="t-album-title">Альбом котов</span> (<span id="album-count">0/19</span>)</h1>
+      <div id="t-album-sub" class="subtitle">Нажми на открытого кота, чтобы услышать его фразу!</div>
+      <div id="album-grid" class="album-grid"></div>
+      <button id="btn-back-album" class="btn btn-gray">← Вернуться в меню</button>
+    </div>
+  </div>
+
+  <div id="builder-screen" class="screen">
+    <div class="card" id="builder-card">
+      <div class="hud">
+        <button id="btn-back-builder" class="btn btn-gray btn-small" style="width:auto;">← Меню</button>
+        <span>🧩 <span id="t-phrase-label">Фраза:</span> <span id="b-num">1/10</span></span>
+        <span id="t-phrase-reward">🪙 +15 за верную</span>
+      </div>
+      <div class="q-card" style="cursor:default;">
+        <div id="t-build-prompt" style="font-size:13px; font-weight:700; color:#795548; margin-bottom:4px;">Собери фразу на китайском:</div>
+        <div id="b-ru-task" style="font-size:20px; font-weight:900; color:#BF360C;">Я люблю пить чай.</div>
+      </div>
+      <div id="b-slots" class="build-slot-area"></div>
+      <div id="b-pool" class="build-pool-area"></div>
+      <div id="b-feedback" style="text-align:center; font-weight:800; min-height:22px; margin-bottom:8px;"></div>
+      <button id="b-check-btn" class="btn btn-green">✅ Проверить фразу</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="screen">
+    <div class="card end-box">
+      <div id="end-emoji" class="end-emoji">🏆</div>
+      <div id="end-stars" class="end-stars">⭐⭐⭐</div>
+      <h1 id="end-title">Заказ доставлен!</h1>
+      <p id="end-text"></p>
+      <div id="unlocked-banner" style="display:none;"></div>
+      <div id="mistakes-box" style="display:none;"></div>
+
+      <button id="btn-retry-mistakes" class="btn btn-orange" style="display:none; margin-bottom:8px;">
+        🔁 <span id="t-retry-btn">Повторить ошибки</span> (<span id="mistakes-count-btn">0</span>)
+      </button>
+      <button id="btn-restart-end" class="btn btn-green" style="margin-bottom:8px;">🔄 Играть снова</button>
+      <button id="btn-share-end" class="btn btn-blue" style="margin-bottom:8px;">📤 Поделиться на стене ВК</button>
+      <button id="btn-album-end" class="btn btn-purple" style="margin-bottom:8px;">📖 Открыть альбом</button>
+      <button id="btn-menu-end" class="btn btn-gray">🏠 В главное меню</button>
+
+      <a id="vk-tutor-end" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-vk-tutor">🎓 Учить китайский с автором</a>
+      <button id="btn-vk-invite-end" class="btn btn-vk-share">📣 Пригласить друзей ВКонтакте</button>
+      <div class="backup-contact">
+        <span id="t-mail-end">Почта для связи:</span> <span class="backup-mail selectable">nikolayw@bk.ru</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="app-modal" class="modal-overlay">
+  <div class="modal-card">
+    <div id="modal-title" class="modal-title">Сообщение</div>
+    <div id="modal-text" class="modal-text"></div>
+    <input id="modal-input" class="modal-input selectable" type="text" style="display:none;">
+    <div class="modal-btns">
+      <button id="modal-cancel" class="btn btn-gray btn-small" style="display:none;">Отмена</button>
+      <button id="modal-ok" class="btn btn-orange btn-small">ОК</button>
+    </div>
+  </div>
+</div>
+<!-- === КОНЕЦ БЛОКА 5 ИЗ 25 === -->
+
+<script>
+// === НАЧАЛО БЛОКА 6 ИЗ 25: РАЗДРОБЛЕННАЯ ССЫЛКА ВК, ХЕЛПЕР SVG И СЛОВАРЬ ИНТЕРФЕЙСА RU/EN ===
+const p1 = "https://";
+const vkUrl = p1 + "vk." + "com/" + "a_morsel_of_russian";
+
+function svgTag(name, attrs, inner = '') {
+  const str = Object.entries(attrs || {}).map(([k, v]) => k + '="' + v + '"').join(' ');
+  return String.fromCharCode(60) + name + (str ? ' ' + str : '') + String.fromCharCode(62) + inner + String.fromCharCode(60) + '/' + name + String.fromCharCode(62);
+}
+
+const UI_TEXT = {
+  ru: {
+    title: "Панда и Коты",
+    sub: "Полный курс HSK 1 (152 слова) • Доставь пельмени!",
+    days: "дн.",
+    progressLabel: "📚 Изучено слов HSK 1",
+    dailyGoalLabel: "🎯 Цель дня (+30 🪙)",
+    shopTitle: "🛒 Лавка усилений (на 1 раунд):",
+    milkBtn: "🥛 Молоко (15 🪙)",
+    timeBtn: "⏳ +5 сек (15 🪙)",
+    boostNone: "Усиления не куплены",
+    boostActive: "Активно: ",
+    boostMilkDesc: "🥛 Молоко (щит от 1 ошибки)",
+    boostTimeDesc: "⏳ +5 сек к таймеру",
+    dailyBtn: "Слово дня",
+    mixBtn: "Микс HSK 1",
+    hardcoreOff: "🔥 Хардкор: ВЫКЛ",
+    hardcoreOn: "🔥 Хардкор: ВКЛ (x1.5 🪙)",
+    albumBtn: "Альбом котов",
+    builderBtn: "Сборка фраз",
+    grammarBtn: "Грамматика HSK 1",
+    vkTutorBtn: "🎓 Учить китайский с автором",
+    vkInviteBtn: "📣 Пригласить друзей ВКонтакте",
+    mailLabel: "Почта для связи:",
+    saveCode: "Код",
+    loadCode: "Ввести",
+    resetCode: "Сброс",
+    privacyBtn: "Политика конфиденциальности и о приложении",
+    studySub: "Нажми на карточку, чтобы услышать произношение",
+    studyPlay: "🛵 Начать доставку!",
+    backMenu: "← В главное меню",
+    backShort: "← Меню",
+    roundLabel: "Раунд:",
+    scoreLabel: "Очки:",
+    duelCat: "Кот-перехватчик",
+    duelPanda: "Курьер Панда",
+    hardcoreHint: "Хардкор: выбери перевод без пиньиня",
+    chooseHzHint: "Выбери правильный иероглиф",
+    listenWord: "🔊 Прослушай слово",
+    listenHint: "Нажми на карточку, чтобы повторить звук",
+    albumTitle: "Альбом котов",
+    albumSub: "Нажми на открытого кота, чтобы услышать его фразу!",
+    backAlbum: "← Вернуться в меню",
+    phraseLabel: "Фраза:",
+    phraseReward: "🪙 +15 за верную",
+    buildPrompt: "Собери фразу на китайском:",
+    buildPlaceholder: "Нажимай на слова ниже по порядку",
+    checkPhraseBtn: "✅ Проверить фразу",
+    phraseOk: "✅ Верно! +15 🪙",
+    phraseErr: "❌ Неверный порядок — нажми на слово сверху, чтобы убрать",
+    retryBtn: "Повторить ошибки",
+    restartBtn: "🔄 Играть снова",
+    shareBtn: "📤 Поделиться на стене ВК",
+    albumEndBtn: "📖 Открыть альбом",
+    menuEndBtn: "🏠 В главное меню",
+    lvlPrefix: "Ур. ",
+    playBtn: "▶ Играть",
+    studyTip: "Учить слова",
+    catLocked: "Кот #",
+    passLvl: "Пройди уровень ",
+    winTitle: "Заказ доставлен!",
+    loseTitle: "Коты перехватили пельмени!",
+    repeatWords: "📝 Повтори слова",
+    newCatUnlocked: "🎉 Открыт новый кот:"
+  },
+  en: {
+    title: "Panda & Cats",
+    sub: "Complete HSK 1 Course (152 Words) • Deliver the Dumplings!",
+    days: "d.",
+    progressLabel: "📚 HSK 1 Words Mastered",
+    dailyGoalLabel: "🎯 Daily Goal (+30 🪙)",
+    shopTitle: "🛒 Power-Up Shop (for 1 round):",
+    milkBtn: "🥛 Milk Shield (15 🪙)",
+    timeBtn: "⏳ +5 Sec (15 🪙)",
+    boostNone: "No active power-ups",
+    boostActive: "Active: ",
+    boostMilkDesc: "🥛 Milk (1-mistake shield)",
+    boostTimeDesc: "⏳ +5 sec timer boost",
+    dailyBtn: "Word of Day",
+    mixBtn: "HSK 1 Mix",
+    hardcoreOff: "🔥 Hardcore: OFF",
+    hardcoreOn: "🔥 Hardcore: ON (x1.5 🪙)",
+    albumBtn: "Cat Album",
+    builderBtn: "Phrase Builder",
+    grammarBtn: "HSK 1 Grammar",
+    vkTutorBtn: "🎓 Learn Chinese with the Author",
+    vkInviteBtn: "📣 Invite Friends on VK",
+    mailLabel: "Contact Email:",
+    saveCode: "Export",
+    loadCode: "Import",
+    resetCode: "Reset",
+    privacyBtn: "Privacy Policy & About App",
+    studySub: "Tap any card to hear pronunciation",
+    studyPlay: "🛵 Start Delivery!",
+    backMenu: "← Back to Menu",
+    backShort: "← Menu",
+    roundLabel: "Round:",
+    scoreLabel: "Score:",
+    duelCat: "Sneaky Cat",
+    duelPanda: "Courier Panda",
+    hardcoreHint: "Hardcore: pick meaning without pinyin",
+    chooseHzHint: "Choose the matching Chinese word",
+    listenWord: "🔊 Listen to the word",
+    listenHint: "Tap the card to replay audio",
+    albumTitle: "Cat Collection",
+    albumSub: "Tap an unlocked cat to hear its Chinese phrase!",
+    backAlbum: "← Back to Menu",
+    phraseLabel: "Phrase:",
+    phraseReward: "🪙 +15 per phrase",
+    buildPrompt: "Build the sentence in Chinese:",
+    buildPlaceholder: "Tap the word tiles below in order",
+    checkPhraseBtn: "✅ Check Sentence",
+    phraseOk: "✅ Correct! +15 🪙",
+    phraseErr: "❌ Wrong order — tap a tile above to remove it",
+    retryBtn: "Practice Mistakes",
+    restartBtn: "🔄 Play Again",
+    shareBtn: "📤 Share on VK Wall",
+    albumEndBtn: "📖 Open Cat Album",
+    menuEndBtn: "🏠 Main Menu",
+    lvlPrefix: "Lvl ",
+    playBtn: "▶ Play",
+    studyTip: "Study words",
+    catLocked: "Cat #",
+    passLvl: "Complete Level ",
+    winTitle: "Order Delivered!",
+    loseTitle: "Cats Stole the Dumplings!",
+    repeatWords: "📝 Review Mistakes",
+    newCatUnlocked: "🎉 New Cat Unlocked:"
+  }
+};
+// === КОНЕЦ БЛОКА 6 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 7 ИЗ 25: ГЕНЕРАТОР ОБЪЁМНЫХ АНИМИРОВАННЫХ SVG-КОТОВ В СТИЛЕ DUOLINGO ===
+const CAT_STYLES = [
+  { fur: '#FF9F1C', shade: '#E07A00', ear: '#FFBF69', eye: '#58CC02', stripe: '#D65A31', acc: 'scarf' },
+  { fur: '#FFFDF9', shade: '#EAE2D6', ear: '#FF9AA2', eye: '#1CB0F6', stripe: 'none',    acc: 'bow' },
+  { fur: '#6C757D', shade: '#495057', ear: '#ADB5BD', eye: '#FFC800', stripe: 'none',    acc: 'glasses' },
+  { fur: '#F7E7CE', shade: '#DFC7A7', ear: '#5C3A21', eye: '#1CB0F6', stripe: 'siamese', acc: 'cap' },
+  { fur: '#8ECAE6', shade: '#5FA8D3', ear: '#219EBC', eye: '#FF9F1C', stripe: '#219EBC', acc: 'hat' },
+  { fur: '#FFD166', shade: '#F4A261', ear: '#FF9F1C', eye: '#58CC02', stripe: 'none',    acc: 'blush' },
+  { fur: '#FFF8E7', shade: '#E8DEC8', ear: '#FF7043', eye: '#1CB0F6', stripe: 'calico',  acc: 'bow' },
+  { fur: '#B8B8AA', shade: '#8E8E80', ear: '#D6D6C8', eye: '#FFC800', stripe: '#6B6B5E', acc: 'scarf' },
+  { fur: '#D4A373', shade: '#B07D4F', ear: '#FAEDCD', eye: '#58CC02', stripe: '#8C6239', acc: 'blush' },
+  { fur: '#4A4063', shade: '#2F2742', ear: '#7B6D9E', eye: '#FFD166', stripe: 'none',    acc: 'crown' },
+  { fur: '#FFCAD4', shade: '#F4978E', ear: '#F08080', eye: '#1CB0F6', stripe: 'none',    acc: 'bow' },
+  { fur: '#F7B267', shade: '#E08E3B', ear: '#F27059', eye: '#58CC02', stripe: '#C8553D', acc: 'glasses' },
+  { fur: '#3D405B', shade: '#252738', ear: '#8D99AE', eye: '#FFC800', stripe: 'tuxedo',  acc: 'scarf' },
+  { fur: '#FFF3B0', shade: '#E9C46A', ear: '#F4A261', eye: '#1CB0F6', stripe: 'none',    acc: 'hat' },
+  { fur: '#8D6E63', shade: '#6D4C41', ear: '#BCAAA4', eye: '#58CC02', stripe: 'none',    acc: 'blush' },
+  { fur: '#CAF0F8', shade: '#90E0EF', ear: '#48CAE4', eye: '#FF7043', stripe: '#0096C7', acc: 'glasses' },
+  { fur: '#F28482', shade: '#D95D5B', ear: '#F5CAC3', eye: '#58CC02', stripe: '#B56576', acc: 'none' },
+  { fur: '#F8AD9D', shade: '#E58A77', ear: '#FBC4AB', eye: '#1CB0F6', stripe: 'none',    acc: 'crown' },
+  { fur: '#FFE599', shade: '#E6B84C', ear: '#F6B26B', eye: '#58CC02', stripe: 'spots',   acc: 'hat' }
+];
+
+function getCatSVG(index = 0, size = 76, mood = 'normal') {
+  const c = CAT_STYLES[Math.abs(index) % CAT_STYLES.length];
+  let extras = '';
+  if (c.stripe === 'siamese') {
+    extras = svgTag('ellipse', { cx: 50, cy: 61, rx: 22, ry: 16, fill: '#5C3A21', opacity: '0.9' });
+  } else if (c.stripe === 'calico') {
+    extras = svgTag('circle', { cx: 27, cy: 48, r: 13, fill: '#FF7043', opacity: '0.88' }) +
+             svgTag('circle', { cx: 73, cy: 54, r: 12, fill: '#4E342E', opacity: '0.88' });
+  } else if (c.stripe === 'tuxedo') {
+    extras = svgTag('polygon', { points: '50,54 33,84 67,84', fill: '#FFFDF9' });
+  } else if (c.stripe === 'spots') {
+    extras = svgTag('circle', { cx: 29, cy: 46, r: 4, fill: '#D65A31' }) +
+             svgTag('circle', { cx: 71, cy: 46, r: 4, fill: '#D65A31' }) +
+             svgTag('circle', { cx: 50, cy: 34, r: 4, fill: '#D65A31' });
+  } else if (c.stripe !== 'none') {
+    extras = svgTag('path', { d: 'M43 26 L43 37 M50 25 L50 39 M57 26 L57 37', stroke: c.stripe, 'stroke-width': '3.2', 'stroke-linecap': 'round' });
+  }
+
+  let accSVG = '';
+  if (c.acc === 'cap') {
+    accSVG = svgTag('g', { transform: 'rotate(-11 50 30)' },
+      svgTag('path', { d: 'M27 33 C27 15, 73 15, 73 33 Z', fill: '#FF4B4B', stroke: '#2B1E16', 'stroke-width': '3', 'stroke-linejoin': 'round' }) +
+      svgTag('path', { d: 'M25 32 Q9 37 33 39 L65 34 Z', fill: '#D92626', stroke: '#2B1E16', 'stroke-width': '2.6', 'stroke-linejoin': 'round' }) +
+      svgTag('circle', { cx: 50, cy: 19, r: 3, fill: '#FFC800', stroke: '#2B1E16', 'stroke-width': '1.8' })
+    );
+  } else if (c.acc === 'glasses') {
+    accSVG = svgTag('circle', { cx: 35, cy: 52, r: 10.5, fill: 'rgba(255,255,255,0.22)', stroke: '#2B1E16', 'stroke-width': '2.8' }) +
+             svgTag('circle', { cx: 65, cy: 52, r: 10.5, fill: 'rgba(255,255,255,0.22)', stroke: '#2B1E16', 'stroke-width': '2.8' }) +
+             svgTag('line', { x1: 45.5, y1: 52, x2: 54.5, y2: 52, stroke: '#2B1E16', 'stroke-width': '2.8' });
+  } else if (c.acc === 'bow') {
+    accSVG = svgTag('polygon', { points: '50,77 36,70 36,84', fill: '#FF4B4B', stroke: '#2B1E16', 'stroke-width': '2.4', 'stroke-linejoin': 'round' }) +
+             svgTag('polygon', { points: '50,77 64,70 64,84', fill: '#FF4B4B', stroke: '#2B1E16', 'stroke-width': '2.4', 'stroke-linejoin': 'round' }) +
+             svgTag('circle', { cx: 50, cy: 77, r: 3.6, fill: '#FFC800', stroke: '#2B1E16', 'stroke-width': '1.8' });
+  } else if (c.acc === 'scarf') {
+    accSVG = svgTag('path', { d: 'M28 76 Q50 85 72 76 L68 86 Q50 92 32 86 Z', fill: '#1CB0F6', stroke: '#2B1E16', 'stroke-width': '2.4', 'stroke-linejoin': 'round' });
+  } else if (c.acc === 'hat') {
+    accSVG = svgTag('ellipse', { cx: 50, cy: 29, rx: 26, ry: 5.5, fill: '#FFC800', stroke: '#2B1E16', 'stroke-width': '2.4' }) +
+             svgTag('path', { d: 'M35 29 L38 16 L62 16 L65 29 Z', fill: '#FF9600', stroke: '#2B1E16', 'stroke-width': '2.4', 'stroke-linejoin': 'round' });
+  } else if (c.acc === 'crown') {
+    accSVG = svgTag('polygon', { points: '35,28 39,14 50,24 61,14 65,28', fill: '#FFC800', stroke: '#2B1E16', 'stroke-width': '2.4', 'stroke-linejoin': 'round' });
+  } else if (c.acc === 'blush') {
+    accSVG = svgTag('ellipse', { cx: 25, cy: 62, rx: 6, ry: 3.6, fill: '#FF758F', opacity: '0.8' }) +
+             svgTag('ellipse', { cx: 75, cy: 62, rx: 6, ry: 3.6, fill: '#FF758F', opacity: '0.8' });
+  }
+
+  let eyesSVG = '';
+  let mouthSVG = '';
+  let browsSVG = '';
+  if (mood === 'happy') {
+    eyesSVG = svgTag('path', { d: 'M28 53 Q35 45 42 53', fill: 'none', stroke: '#2B1E16', 'stroke-width': '3.4', 'stroke-linecap': 'round' }) +
+              svgTag('path', { d: 'M58 53 Q65 45 72 53', fill: 'none', stroke: '#2B1E16', 'stroke-width': '3.4', 'stroke-linecap': 'round' });
+    mouthSVG = svgTag('path', { d: 'M42 66 Q50 77 58 66 Z', fill: '#FF5D8F', stroke: '#2B1E16', 'stroke-width': '2.2', 'stroke-linejoin': 'round' });
+  } else if (mood === 'sad') {
+    browsSVG = svgTag('line', { x1: 27, y1: 42, x2: 41, y2: 39, stroke: '#2B1E16', 'stroke-width': '2.8', 'stroke-linecap': 'round' }) +
+               svgTag('line', { x1: 73, y1: 42, x2: 59, y2: 39, stroke: '#2B1E16', 'stroke-width': '2.8', 'stroke-linecap': 'round' });
+    eyesSVG = svgTag('circle', { cx: 35, cy: 53, r: 7.5, fill: '#FFFDF9', stroke: '#2B1E16', 'stroke-width': '2.4' }) +
+              svgTag('circle', { cx: 35, cy: 55, r: 4.5, fill: c.eye }) +
+              svgTag('circle', { cx: 65, cy: 53, r: 7.5, fill: '#FFFDF9', stroke: '#2B1E16', 'stroke-width': '2.4' }) +
+              svgTag('circle', { cx: 65, cy: 55, r: 4.5, fill: c.eye });
+    mouthSVG = svgTag('path', { d: 'M43 72 Q50 65 57 72', fill: 'none', stroke: '#2B1E16', 'stroke-width': '2.5', 'stroke-linecap': 'round' });
+  } else {
+    eyesSVG = svgTag('g', { class: 'duo-blink' },
+      svgTag('circle', { cx: 35, cy: 52, r: 8.5, fill: '#FFFDF9', stroke: '#2B1E16', 'stroke-width': '2.5' }) +
+      svgTag('circle', { cx: 35, cy: 52, r: 5.5, fill: c.eye }) +
+      svgTag('circle', { cx: 35, cy: 52, r: 2.8, fill: '#1D140E' }) +
+      svgTag('circle', { cx: 32.8, cy: 49.5, r: 2, fill: '#FFFFFF' }) +
+      svgTag('circle', { cx: 65, cy: 52, r: 8.5, fill: '#FFFDF9', stroke: '#2B1E16', 'stroke-width': '2.5' }) +
+      svgTag('circle', { cx: 65, cy: 52, r: 5.5, fill: c.eye }) +
+      svgTag('circle', { cx: 65, cy: 52, r: 2.8, fill: '#1D140E' }) +
+      svgTag('circle', { cx: 62.8, cy: 49.5, r: 2, fill: '#FFFFFF' })
+    );
+    mouthSVG = svgTag('path', { d: 'M42 67 Q46 72 50 66 Q54 72 58 67', fill: 'none', stroke: '#2B1E16', 'stroke-width': '2.5', 'stroke-linecap': 'round' });
+  }
+
+  const earFill = c.stripe === 'siamese' ? c.ear : c.fur;
+  const inner =
+    svgTag('g', { class: 'duo-ear-l' },
+      svgTag('polygon', { points: '18,46 21,11 45,31', fill: earFill, stroke: '#2B1E16', 'stroke-width': '3.2', 'stroke-linejoin': 'round' }) +
+      svgTag('polygon', { points: '24,41 25,19 40,32', fill: c.ear })
+    ) +
+    svgTag('g', { class: 'duo-ear-r' },
+      svgTag('polygon', { points: '82,46 79,11 55,31', fill: earFill, stroke: '#2B1E16', 'stroke-width': '3.2', 'stroke-linejoin': 'round' }) +
+      svgTag('polygon', { points: '76,41 75,19 60,32', fill: c.ear })
+    ) +
+    svgTag('ellipse', { cx: 50, cy: 58, rx: 36, ry: 31, fill: c.shade, stroke: '#2B1E16', 'stroke-width': '3.2' }) +
+    svgTag('ellipse', { cx: 50, cy: 55.5, rx: 34.5, ry: 28.5, fill: c.fur }) +
+    extras + browsSVG + eyesSVG +
+    svgTag('polygon', { points: '45.5,60 54.5,60 50,65', fill: '#FF758F', stroke: '#2B1E16', 'stroke-width': '1.8', 'stroke-linejoin': 'round' }) +
+    mouthSVG +
+    svgTag('line', { x1: 11, y1: 56, x2: 27, y2: 58, stroke: '#2B1E16', 'stroke-width': '2.2', 'stroke-linecap': 'round' }) +
+    svgTag('line', { x1: 11, y1: 64, x2: 27, y2: 63, stroke: '#2B1E16', 'stroke-width': '2.2', 'stroke-linecap': 'round' }) +
+    svgTag('line', { x1: 89, y1: 56, x2: 73, y2: 58, stroke: '#2B1E16', 'stroke-width': '2.2', 'stroke-linecap': 'round' }) +
+    svgTag('line', { x1: 89, y1: 64, x2: 73, y2: 63, stroke: '#2B1E16', 'stroke-width': '2.2', 'stroke-linecap': 'round' }) +
+    accSVG;
+
+  const cls = 'duo-char' + (mood === 'happy' ? ' happy' : (mood === 'sad' ? ' sad' : ''));
+  return svgTag('svg', {
+    class: cls,
+    width: size,
+    height: size,
+    viewBox: '0 0 100 100',
+    onclick: "this.classList.remove('happy'); void this.offsetWidth; this.classList.add('happy');"
+  }, inner);
+}
+// === КОНЕЦ БЛОКА 7 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 8 ИЗ 25: ГЕНЕРАТОР ОБЪЁМНОГО АНИМИРОВАННОГО SVG-ПАНДЫ С ЭМОЦИЯМИ И СКУТЕРОМ ===
+function getPandaSVG(size = 76, mood = 'normal', withScooter = false) {
+  let eyesSVG = '';
+  let mouthSVG = '';
+  let browsSVG = '';
+  if (mood === 'happy') {
+    eyesSVG = svgTag('path', { d: 'M30 51 Q36 43 42 51', fill: 'none', stroke: '#FFFDF9', 'stroke-width': '3.4', 'stroke-linecap': 'round' }) +
+              svgTag('path', { d: 'M58 51 Q64 43 70 51', fill: 'none', stroke: '#FFFDF9', 'stroke-width': '3.4', 'stroke-linecap': 'round' });
+    mouthSVG = svgTag('path', { d: 'M41 68 Q50 80 59 68 Z', fill: '#FF5D8F', stroke: '#2B1E16', 'stroke-width': '2.2', 'stroke-linejoin': 'round' });
+  } else if (mood === 'sad') {
+    browsSVG = svgTag('line', { x1: 27, y1: 40, x2: 41, y2: 37, stroke: '#58CC02', 'stroke-width': '3', 'stroke-linecap': 'round' }) +
+               svgTag('line', { x1: 73, y1: 40, x2: 59, y2: 37, stroke: '#58CC02', 'stroke-width': '3', 'stroke-linecap': 'round' });
+    eyesSVG = svgTag('circle', { cx: 36, cy: 52, r: 4.5, fill: '#FFFDF9' }) +
+              svgTag('circle', { cx: 36, cy: 53.5, r: 2.3, fill: '#1D140E' }) +
+              svgTag('circle', { cx: 64, cy: 52, r: 4.5, fill: '#FFFDF9' }) +
+              svgTag('circle', { cx: 64, cy: 53.5, r: 2.3, fill: '#1D140E' });
+    mouthSVG = svgTag('path', { d: 'M42 74 Q50 67 58 74', fill: 'none', stroke: '#2B1E16', 'stroke-width': '2.6', 'stroke-linecap': 'round' });
+  } else {
+    eyesSVG = svgTag('g', { class: 'duo-blink' },
+      svgTag('circle', { cx: 36, cy: 51, r: 4.6, fill: '#FFFDF9' }) +
+      svgTag('circle', { cx: 36.6, cy: 50.5, r: 2.4, fill: '#1D140E' }) +
+      svgTag('circle', { cx: 35.3, cy: 49.2, r: 1.4, fill: '#FFFFFF' }) +
+      svgTag('circle', { cx: 64, cy: 51, r: 4.6, fill: '#FFFDF9' }) +
+      svgTag('circle', { cx: 63.4, cy: 50.5, r: 2.4, fill: '#1D140E' }) +
+      svgTag('circle', { cx: 64.7, cy: 49.2, r: 1.4, fill: '#FFFFFF' })
+    );
+    mouthSVG = svgTag('path', { d: 'M41 69 Q50 76 59 69', fill: 'none', stroke: '#2B1E16', 'stroke-width': '2.6', 'stroke-linecap': 'round' });
+  }
+
+  let scooterSVG = '';
+  if (withScooter) {
+    scooterSVG = svgTag('g', { class: 'scooter-ride' },
+      svgTag('circle', { class: 'smoke-puff', cx: 12, cy: 86, r: 4.5, fill: '#CFD8DC' }) +
+      svgTag('rect', { x: 18, y: 74, width: 22, height: 14, rx: 4, fill: '#FF9600', stroke: '#2B1E16', 'stroke-width': '2.2' }) +
+      svgTag('path', { d: 'M24 88 L76 88 L70 76 L42 76 Z', fill: '#58CC02', stroke: '#2B1E16', 'stroke-width': '2.4', 'stroke-linejoin': 'round' }) +
+      svgTag('line', { x1: 72, y1: 76, x2: 78, y2: 58, stroke: '#2B1E16', 'stroke-width': '3', 'stroke-linecap': 'round' }) +
+      svgTag('circle', { cx: 30, cy: 91, r: 6.5, fill: '#37474F', stroke: '#2B1E16', 'stroke-width': '2.2' }) +
+      svgTag('circle', { cx: 30, cy: 91, r: 2.5, fill: '#ECEFF1' }) +
+      svgTag('circle', { cx: 72, cy: 91, r: 6.5, fill: '#37474F', stroke: '#2B1E16', 'stroke-width': '2.2' }) +
+      svgTag('circle', { cx: 72, cy: 91, r: 2.5, fill: '#ECEFF1' })
+    );
+  }
+
+  const inner =
+    svgTag('g', { class: 'duo-ear-l' },
+      svgTag('circle', { cx: 24, cy: 25, r: 12.5, fill: '#2B1E16', stroke: '#2B1E16', 'stroke-width': '2.8' }) +
+      svgTag('circle', { cx: 24, cy: 25, r: 5.5, fill: '#4E3B2E' })
+    ) +
+    svgTag('g', { class: 'duo-ear-r' },
+      svgTag('circle', { cx: 76, cy: 25, r: 12.5, fill: '#2B1E16', stroke: '#2B1E16', 'stroke-width': '2.8' }) +
+      svgTag('circle', { cx: 76, cy: 25, r: 5.5, fill: '#4E3B2E' })
+    ) +
+    svgTag('ellipse', { cx: 50, cy: 57, rx: 36, ry: 31, fill: '#E8DFD1', stroke: '#2B1E16', 'stroke-width': '3.2' }) +
+    svgTag('ellipse', { cx: 50, cy: 54.5, rx: 34.5, ry: 28.5, fill: '#FFFDF9' }) +
+    svgTag('path', { d: 'M29 29 Q50 13 71 29 Z', fill: '#58CC02', stroke: '#2B1E16', 'stroke-width': '2.5', 'stroke-linejoin': 'round' }) +
+    svgTag('rect', { x: 25, y: 27, width: 50, height: 6, rx: 3, fill: '#46A302', stroke: '#2B1E16', 'stroke-width': '2' }) +
+    svgTag('path', { d: 'M76 17 Q90 8 95 18 Q84 24 76 17 Z', fill: '#89E219', stroke: '#2B1E16', 'stroke-width': '2' }) +
+    svgTag('ellipse', { cx: 35, cy: 52, rx: 9.5, ry: 11.5, transform: 'rotate(-15 35 52)', fill: '#2B1E16' }) +
+    svgTag('ellipse', { cx: 65, cy: 52, rx: 9.5, ry: 11.5, transform: 'rotate(15 65 52)', fill: '#2B1E16' }) +
+    browsSVG + eyesSVG +
+    svgTag('ellipse', { cx: 25, cy: 64, rx: 5.5, ry: 3.3, fill: '#FF8FA3', opacity: '0.78' }) +
+    svgTag('ellipse', { cx: 75, cy: 64, rx: 5.5, ry: 3.3, fill: '#FF8FA3', opacity: '0.78' }) +
+    svgTag('ellipse', { cx: 50, cy: 63, rx: 5.6, ry: 3.8, fill: '#2B1E16' }) +
+    mouthSVG + scooterSVG;
+
+  const cls = 'duo-char' + (mood === 'happy' ? ' happy' : (mood === 'sad' ? ' sad' : ''));
+  return svgTag('svg', {
+    class: cls,
+    width: size,
+    height: size,
+    viewBox: '0 0 100 100',
+    onclick: "this.classList.remove('happy'); void this.offsetWidth; this.classList.add('happy');"
+  }, inner);
+}
+// === КОНЕЦ БЛОКА 8 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 9 ИЗ 25: СЛОВАРЬ HSK 1 (УРОВНИ 1–6 С РУССКИМ И АНГЛИЙСКИМ ПЕРЕВОДОМ) ===
+const levels = [
+  { name: "1. Приветствия", nameEn: "1. Greetings", words: [
+    { hz: "你好", py: "nǐ hǎo", ru: "привет", en: "hello" },
+    { hz: "谢谢", py: "xièxie", ru: "спасибо", en: "thank you" },
+    { hz: "不客气", py: "bú kèqi", ru: "не за что", en: "you're welcome" },
+    { hz: "再见", py: "zàijiàn", ru: "пока", en: "goodbye" },
+    { hz: "请", py: "qǐng", ru: "пожалуйста", en: "please" },
+    { hz: "对不起", py: "duìbuqǐ", ru: "извини", en: "sorry" },
+    { hz: "没关系", py: "méi guānxi", ru: "ничего страшного", en: "it's okay" },
+    { hz: "好", py: "hǎo", ru: "хорошо", en: "good / fine" }
+  ]},
+  { name: "2. Люди и семья", nameEn: "2. People & Family", words: [
+    { hz: "我", py: "wǒ", ru: "я", en: "I / me" },
+    { hz: "你", py: "nǐ", ru: "ты", en: "you" },
+    { hz: "他", py: "tā", ru: "он", en: "he / him" },
+    { hz: "她", py: "tā", ru: "она", en: "she / her" },
+    { hz: "爸爸", py: "bàba", ru: "папа", en: "dad / father" },
+    { hz: "妈妈", py: "māma", ru: "мама", en: "mom / mother" },
+    { hz: "朋友", py: "péngyou", ru: "друг", en: "friend" },
+    { hz: "老师", py: "lǎoshī", ru: "учитель", en: "teacher" }
+  ]},
+  { name: "3. Числа", nameEn: "3. Numbers", words: [
+    { hz: "一", py: "yī", ru: "один", en: "one" },
+    { hz: "二", py: "èr", ru: "два", en: "two" },
+    { hz: "三", py: "sān", ru: "три", en: "three" },
+    { hz: "四", py: "sì", ru: "четыре", en: "four" },
+    { hz: "五", py: "wǔ", ru: "пять", en: "five" },
+    { hz: "六", py: "liù", ru: "шесть", en: "six" },
+    { hz: "七", py: "qī", ru: "семь", en: "seven" },
+    { hz: "十", py: "shí", ru: "десять", en: "ten" }
+  ]},
+  { name: "4. Еда и напитки", nameEn: "4. Food & Drinks", words: [
+    { hz: "水", py: "shuǐ", ru: "вода", en: "water" },
+    { hz: "茶", py: "chá", ru: "чай", en: "tea" },
+    { hz: "米饭", py: "mǐfàn", ru: "рис", en: "cooked rice" },
+    { hz: "苹果", py: "píngguǒ", ru: "яблоко", en: "apple" },
+    { hz: "吃", py: "chī", ru: "есть", en: "to eat" },
+    { hz: "喝", py: "hē", ru: "пить", en: "to drink" },
+    { hz: "菜", py: "cài", ru: "блюдо / овощи", en: "dish / vegetables" },
+    { hz: "杯子", py: "bēizi", ru: "стакан / чашка", en: "cup / glass" }
+  ]},
+  { name: "5. Время", nameEn: "5. Time", words: [
+    { hz: "今天", py: "jīntiān", ru: "сегодня", en: "today" },
+    { hz: "明天", py: "míngtiān", ru: "завтра", en: "tomorrow" },
+    { hz: "昨天", py: "zuótiān", ru: "вчера", en: "yesterday" },
+    { hz: "现在", py: "xiànzài", ru: "сейчас", en: "now" },
+    { hz: "年", py: "nián", ru: "год", en: "year" },
+    { hz: "月", py: "yuè", ru: "месяц", en: "month" },
+    { hz: "日", py: "rì", ru: "день / число", en: "day / date" },
+    { hz: "点", py: "diǎn", ru: "час (времени)", en: "o'clock" }
+  ]},
+  { name: "6. Места", nameEn: "6. Places", words: [
+    { hz: "家", py: "jiā", ru: "дом / семья", en: "home / family" },
+    { hz: "学校", py: "xuéxiào", ru: "школа", en: "school" },
+    { hz: "医院", py: "yīyuàn", ru: "больница", en: "hospital" },
+    { hz: "商店", py: "shāngdiàn", ru: "магазин", en: "shop / store" },
+    { hz: "中国", py: "Zhōngguó", ru: "Китай", en: "China" },
+    { hz: "北京", py: "Běijīng", ru: "Пекин", en: "Beijing" },
+    { hz: "饭店", py: "fàndiàn", ru: "ресторан / отель", en: "restaurant / hotel" },
+    { hz: "这儿", py: "zhèr", ru: "здесь", en: "here" }
+  ]}
+];
+// === КОНЕЦ БЛОКА 9 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 10 ИЗ 25: СЛОВАРЬ HSK 1 (УРОВНИ 7–13 С РУССКИМ И АНГЛИЙСКИМ ПЕРЕВОДОМ) ===
+levels.push(
+  { name: "7. Действия", nameEn: "7. Actions", words: [
+    { hz: "看", py: "kàn", ru: "смотреть / читать", en: "to look / watch / read" },
+    { hz: "听", py: "tīng", ru: "слушать", en: "to listen" },
+    { hz: "说", py: "shuō", ru: "говорить", en: "to speak / say" },
+    { hz: "写", py: "xiě", ru: "писать", en: "to write" },
+    { hz: "读", py: "dú", ru: "читать вслух", en: "to read aloud" },
+    { hz: "买", py: "mǎi", ru: "покупать", en: "to buy" },
+    { hz: "去", py: "qù", ru: "идти / ехать", en: "to go" },
+    { hz: "来", py: "lái", ru: "приходить", en: "to come" }
+  ]},
+  { name: "8. Вещи", nameEn: "8. Objects", words: [
+    { hz: "书", py: "shū", ru: "книга", en: "book" },
+    { hz: "电脑", py: "diànnǎo", ru: "компьютер", en: "computer" },
+    { hz: "电视", py: "diànshì", ru: "телевизор", en: "television" },
+    { hz: "飞机", py: "fēijī", ru: "самолёт", en: "airplane" },
+    { hz: "出租车", py: "chūzūchē", ru: "такси", en: "taxi" },
+    { hz: "衣服", py: "yīfu", ru: "одежда", en: "clothes" },
+    { hz: "钱", py: "qián", ru: "деньги", en: "money" },
+    { hz: "桌子", py: "zhuōzi", ru: "стол", en: "table / desk" }
+  ]},
+  { name: "9. Признаки", nameEn: "9. Adjectives", words: [
+    { hz: "大", py: "dà", ru: "большой", en: "big / large" },
+    { hz: "小", py: "xiǎo", ru: "маленький", en: "small / little" },
+    { hz: "多", py: "duō", ru: "много", en: "many / much" },
+    { hz: "少", py: "shǎo", ru: "мало", en: "few / little" },
+    { hz: "热", py: "rè", ru: "жаркий / горячий", en: "hot" },
+    { hz: "冷", py: "lěng", ru: "холодный", en: "cold" },
+    { hz: "高兴", py: "gāoxìng", ru: "радостный", en: "happy / glad" },
+    { hz: "漂亮", py: "piàoliang", ru: "красивый", en: "pretty / beautiful" }
+  ]},
+  { name: "10. Важные слова", nameEn: "10. Key Verbs & Words", words: [
+    { hz: "是", py: "shì", ru: "быть / являться", en: "to be" },
+    { hz: "有", py: "yǒu", ru: "иметь / есть", en: "to have / there is" },
+    { hz: "喜欢", py: "xǐhuan", ru: "нравиться / любить", en: "to like" },
+    { hz: "爱", py: "ài", ru: "любить", en: "to love" },
+    { hz: "想", py: "xiǎng", ru: "хотеть / думать", en: "to want / think" },
+    { hz: "会", py: "huì", ru: "уметь / мочь", en: "can / know how to" },
+    { hz: "什么", py: "shénme", ru: "что / какой", en: "what" },
+    { hz: "谁", py: "shéi", ru: "кто", en: "who" }
+  ]},
+  { name: "11. Люди и профессии", nameEn: "11. People & Jobs", words: [
+    { hz: "人", py: "rén", ru: "человек", en: "person / people" },
+    { hz: "名字", py: "míngzi", ru: "имя", en: "name" },
+    { hz: "先生", py: "xiānsheng", ru: "господин / муж", en: "Mr. / husband" },
+    { hz: "小姐", py: "xiǎojiě", ru: "девушка / мисс", en: "Miss / young lady" },
+    { hz: "学生", py: "xuésheng", ru: "ученик / студент", en: "student" },
+    { hz: "同学", py: "tóngxué", ru: "одноклассник", en: "classmate" },
+    { hz: "医生", py: "yīshēng", ru: "врач", en: "doctor" },
+    { hz: "女儿", py: "nǚ'ér", ru: "дочь", en: "daughter" }
+  ]},
+  { name: "12. Семья и питомцы", nameEn: "12. Family & Pets", words: [
+    { hz: "儿子", py: "érzi", ru: "сын", en: "son" },
+    { hz: "狗", py: "gǒu", ru: "собака", en: "dog" },
+    { hz: "猫", py: "māo", ru: "кошка", en: "cat" },
+    { hz: "我们", py: "wǒmen", ru: "мы", en: "we / us" },
+    { hz: "这", py: "zhè", ru: "это / этот", en: "this" },
+    { hz: "那", py: "nà", ru: "то / тот", en: "that" },
+    { hz: "那儿", py: "nàr", ru: "там", en: "there" },
+    { hz: "哪", py: "nǎ", ru: "который / какой", en: "which" }
+  ]},
+  { name: "13. Вопросы и числа", nameEn: "13. Questions & Numbers", words: [
+    { hz: "哪儿", py: "nǎr", ru: "где / куда", en: "where" },
+    { hz: "几", py: "jǐ", ru: "сколько (до 10)", en: "how many / several" },
+    { hz: "怎么", py: "zěnme", ru: "как / каким образом", en: "how" },
+    { hz: "怎么样", py: "zěnmeyàng", ru: "как дела / каков", en: "how is it / how about" },
+    { hz: "八", py: "bā", ru: "восемь", en: "eight" },
+    { hz: "九", py: "jiǔ", ru: "девять", en: "nine" },
+    { hz: "零", py: "líng", ru: "ноль", en: "zero" },
+    { hz: "岁", py: "suì", ru: "год (возраста)", en: "years old" }
+  ]}
+);
+// === КОНЕЦ БЛОКА 10 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 11 ИЗ 25: СЛОВАРЬ HSK 1 (УРОВНИ 14–19 С РУССКИМ И АНГЛИЙСКИМ ПЕРЕВОДОМ) ===
+levels.push(
+  { name: "14. Время и календарь", nameEn: "14. Time & Calendar", words: [
+    { hz: "上午", py: "shàngwǔ", ru: "утро / до полудня", en: "morning" },
+    { hz: "中午", py: "zhōngwǔ", ru: "полдень", en: "noon" },
+    { hz: "下午", py: "xiàwǔ", ru: "после полудня", en: "afternoon" },
+    { hz: "星期", py: "xīngqī", ru: "неделя", en: "week" },
+    { hz: "分钟", py: "fēnzhōng", ru: "минута", en: "minute" },
+    { hz: "时候", py: "shíhou", ru: "время / момент", en: "time / moment" },
+    { hz: "前面", py: "qiánmiàn", ru: "впереди / перед", en: "in front" },
+    { hz: "后面", py: "hòumiàn", ru: "сзади / за", en: "behind / back" }
+  ]},
+  { name: "15. Направления и места", nameEn: "15. Directions & Actions", words: [
+    { hz: "里", py: "lǐ", ru: "внутри / в", en: "inside / in" },
+    { hz: "上", py: "shàng", ru: "наверху / на", en: "up / on / above" },
+    { hz: "下", py: "xià", ru: "внизу / под", en: "down / under / below" },
+    { hz: "工作", py: "gōngzuò", ru: "работа / работать", en: "work / job" },
+    { hz: "学习", py: "xuéxí", ru: "учиться / учёба", en: "to study / learn" },
+    { hz: "做", py: "zuò", ru: "делать / готовить", en: "to do / make" },
+    { hz: "坐", py: "zuò", ru: "сидеть / ехать на", en: "to sit / take (transport)" },
+    { hz: "住", py: "zhù", ru: "жить / проживать", en: "to live / stay" }
+  ]},
+  { name: "16. Повседневные действия", nameEn: "16. Daily Activities", words: [
+    { hz: "回", py: "huí", ru: "возвращаться", en: "to return / go back" },
+    { hz: "叫", py: "jiào", ru: "звать / называться", en: "to call / be named" },
+    { hz: "开", py: "kāi", ru: "открывать / водить", en: "to open / drive" },
+    { hz: "看见", py: "kànjiàn", ru: "увидеть", en: "to see" },
+    { hz: "认识", py: "rènshi", ru: "знать / познакомиться", en: "to know / meet" },
+    { hz: "睡觉", py: "shuìjiào", ru: "спать", en: "to sleep" },
+    { hz: "说话", py: "shuōhuà", ru: "разговаривать", en: "to speak / talk" },
+    { hz: "打电话", py: "dǎ diànhuà", ru: "звонить по телефону", en: "to make a phone call" }
+  ]},
+  { name: "17. Вещи и быт", nameEn: "17. Everyday Life", words: [
+    { hz: "东西", py: "dōngxi", ru: "вещь / предмет", en: "thing / stuff" },
+    { hz: "水果", py: "shuǐguǒ", ru: "фрукты", en: "fruit" },
+    { hz: "椅子", py: "yǐzi", ru: "стул", en: "chair" },
+    { hz: "电影", py: "diànyǐng", ru: "фильм / кино", en: "movie / film" },
+    { hz: "天气", py: "tiānqì", ru: "погода", en: "weather" },
+    { hz: "下雨", py: "xià yǔ", ru: "идёт дождь", en: "to rain" },
+    { hz: "汉语", py: "Hànyǔ", ru: "китайский язык", en: "Chinese language" },
+    { hz: "字", py: "zì", ru: "иероглиф / буква", en: "character / word" }
+  ]},
+  { name: "18. Счётные слова и частицы", nameEn: "18. Measure Words & Particles", words: [
+    { hz: "个", py: "gè", ru: "счётное слово (универс.)", en: "general measure word" },
+    { hz: "本", py: "běn", ru: "счётное слово для книг", en: "measure word for books" },
+    { hz: "些", py: "xiē", ru: "несколько / немного", en: "some / a few" },
+    { hz: "块", py: "kuài", ru: "юань / кусок", en: "yuan / piece" },
+    { hz: "的", py: "de", ru: "притяжательная частица", en: "possessive particle" },
+    { hz: "了", py: "le", ru: "частица изменения / прош.", en: "completed action particle" },
+    { hz: "吗", py: "ma", ru: "вопросительная частица", en: "question particle" }
+  ]},
+  { name: "19. Служебные слова", nameEn: "19. Function Words", words: [
+    { hz: "呢", py: "ne", ru: "а...? (встречный вопрос)", en: "how about...? particle" },
+    { hz: "不", py: "bù", ru: "не / нет", en: "no / not" },
+    { hz: "没", py: "méi", ru: "не (иметь / в прошлом)", en: "not / didn't" },
+    { hz: "很", py: "hěn", ru: "очень", en: "very" },
+    { hz: "太", py: "tài", ru: "слишком / чересчур", en: "too / excessively" },
+    { hz: "都", py: "dōu", ru: "все / всё", en: "all / both" },
+    { hz: "和", py: "hé", ru: "и / с", en: "and / with" },
+    { hz: "在", py: "zài", ru: "находиться в / на", en: "in / at / on" },
+    { hz: "能", py: "néng", ru: "мочь / быть в состоянии", en: "can / be able to" }
+  ]}
+);
+// === КОНЕЦ БЛОКА 11 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 12 ИЗ 25: АЛЬБОМ 19 КОТОВ (RU/EN) И КАРТА ЛОКАЛЬНЫХ АУДИОФАЙЛОВ ===
+const catsAlbum = [
+  { name: "Кот Сяобао", nameEn: "Cat Xiaobao", hz: "你好！我是小宝。", ru: "Привет! Я Сяобао.", en: "Hello! I am Xiaobao." },
+  { name: "Кот Мяомяо", nameEn: "Cat Miaomiao", hz: "这是我的家。", ru: "Это мой дом.", en: "This is my home." },
+  { name: "Кот И-Эр", nameEn: "Cat Yi-Er", hz: "我有三个苹果。", ru: "У меня три яблока.", en: "I have three apples." },
+  { name: "Котёнок Сяо Мао", nameEn: "Kitten Xiao Mao", hz: "我喜欢喝茶！", ru: "Я люблю пить чай!", en: "I love drinking tea!" },
+  { name: "Кот-Часовщик", nameEn: "Clockmaker Cat", hz: "现在几点了？", ru: "Который сейчас час?", en: "What time is it now?" },
+  { name: "Путешественник", nameEn: "Traveler Cat", hz: "我想去北京。", ru: "Я хочу поехать в Пекин.", en: "I want to go to Beijing." },
+  { name: "Кот-Ученик", nameEn: "Scholar Cat", hz: "我爱学习汉语。", ru: "Я люблю учить китайский.", en: "I love studying Chinese." },
+  { name: "Модник Мао", nameEn: "Fashionista Mao", hz: "这件衣服很漂亮。", ru: "Эта одежда очень красивая.", en: "These clothes are very pretty." },
+  { name: "Барин Пан", nameEn: "Lord Pang", hz: "今天天气很热。", ru: "Сегодня очень жарко.", en: "Today's weather is very hot." },
+  { name: "Император Мяо", nameEn: "Emperor Meow", hz: "你太棒了！", ru: "Ты просто супер!", en: "You are awesome!" },
+  { name: "Доктор Мур", nameEn: "Doctor Purr", hz: "他是我的医生。", ru: "Он мой врач.", en: "He is my doctor." },
+  { name: "Чёрный Барсик", nameEn: "Midnight Barsik", hz: "我家有一只猫。", ru: "У меня дома есть кошка.", en: "There is a cat at my home." },
+  { name: "Тигрёнок Ху", nameEn: "Little Tiger Hu", hz: "你今年几岁了？", ru: "Сколько тебе лет?", en: "How old are you this year?" },
+  { name: "Кот-Календарь", nameEn: "Calendar Cat", hz: "明天星期几？", ru: "Какой завтра день недели?", en: "What day of the week is tomorrow?" },
+  { name: "Лисёнок Сяоху", nameEn: "Little Fox Xiaohu", hz: "我在学校学习。", ru: "Я учусь в школе.", en: "I study at school." },
+  { name: "Енот-Болтун", nameEn: "Chatty Raccoon", hz: "妈妈在打电话。", ru: "Мама говорит по телефону.", en: "Mom is making a phone call." },
+  { name: "Коала-Синоптик", nameEn: "Weather Koala", hz: "今天下雨了。", ru: "Сегодня идёт дождь.", en: "It is raining today." },
+  { name: "Мастер Кунг-фу", nameEn: "Kung Fu Master", hz: "我有三本书。", ru: "У меня есть три книги.", en: "I have three books." },
+  { name: "Великий Панда-Кот", nameEn: "Grand Panda-Cat", hz: "我们都会说汉语！", ru: "Мы все умеем говорить по-китайски!", en: "We can all speak Chinese!" }
+];
+
+const audioMap = {
+  "你好": "nihao", "谢谢": "xiexie", "不客气": "bukeqi", "再见": "zaijian",
+  "请": "qing", "对不起": "duibuqi", "没关系": "meiguanxi", "好": "hao",
+  "我": "wo", "你": "ni", "他": "ta_he", "她": "ta_she",
+  "爸爸": "baba", "妈妈": "mama", "朋友": "pengyou", "老师": "laoshi",
+  "一": "yi", "二": "er", "三": "san", "四": "si",
+  "五": "wu", "六": "liu", "七": "qi", "十": "shi_ten",
+  "水": "shui", "茶": "cha", "米饭": "mifan", "苹果": "pingguo",
+  "吃": "chi", "喝": "he_drink", "菜": "cai", "杯子": "beizi",
+  "今天": "jintian", "明天": "mingtian", "昨天": "zuotian", "现在": "xianzai",
+  "年": "nian", "月": "yue", "日": "ri", "点": "dian",
+  "家": "jia", "学校": "xuexiao", "医院": "yiyuan", "商店": "shangdian",
+  "中国": "zhongguo", "北京": "beijing", "饭店": "fandian", "这儿": "zher",
+  "看": "kan", "听": "ting", "说": "shuo", "写": "xie_write",
+  "读": "du", "买": "mai", "去": "qu", "来": "lai",
+  "书": "shu", "电脑": "diannao", "电视": "dianshi", "飞机": "feiji",
+  "出租车": "chuzuche", "衣服": "yifu", "钱": "qian", "桌子": "zhuozi",
+  "大": "da", "小": "xiao", "多": "duo", "少": "shao",
+  "热": "re", "冷": "leng", "高兴": "gaoxing", "漂亮": "piaoliang",
+  "是": "shi_is", "有": "you", "喜欢": "xihuan", "爱": "ai",
+  "想": "xiang", "会": "hui_can", "什么": "shenme", "谁": "shei",
+  "人": "ren", "名字": "mingzi", "先生": "xiansheng", "小姐": "xiaojie",
+  "学生": "xuesheng", "同学": "tongxue", "医生": "yisheng", "女儿": "nuer",
+  "儿子": "erzi", "狗": "gou", "猫": "mao", "我们": "women",
+  "这": "zhe", "那": "na", "那儿": "nar", "哪": "na_which",
+  "哪儿": "nar_where", "几": "ji", "怎么": "zenme", "怎么样": "zenmeyang",
+  "八": "ba", "九": "jiu", "零": "ling", "岁": "sui",
+  "上午": "shangwu", "中午": "zhongwu", "下午": "xiawu", "星期": "xingqi",
+  "分钟": "fenzhong", "时候": "shihou", "前面": "qianmian", "后面": "houmian",
+  "里": "li", "上": "shang", "下": "xia", "工作": "gongzuo",
+  "学习": "xuexi", "做": "zuo", "坐": "zuo_sit", "住": "zhu",
+  "回": "hui", "叫": "jiao", "开": "kai", "看见": "kanjian",
+  "认识": "renshi", "睡觉": "shuijiao", "说话": "shuohua", "打电话": "dadianhua",
+  "东西": "dongxi", "水果": "shuiguo", "椅子": "yizi", "电影": "dianying",
+  "天气": "tianqi", "下雨": "xiayu", "汉语": "hanyu", "字": "zi",
+  "个": "ge", "本": "ben", "些": "xie_some", "块": "kuai",
+  "的": "de", "了": "le", "吗": "ma",
+  "呢": "ne", "不": "bu", "没": "mei", "很": "hen",
+  "太": "tai", "都": "dou", "和": "he_and", "在": "zai", "能": "neng",
+  "你好！我是小宝。": "cat_1", "这是我的家。": "cat_2",
+  "我有三个苹果。": "cat_3", "我喜欢喝茶！": "cat_4",
+  "现在几点了？": "cat_5", "我想去北京。": "cat_6",
+  "我爱学习汉语。": "cat_7", "这件衣服很漂亮。": "cat_8",
+  "今天天气很热。": "cat_9", "你太棒了！": "cat_10",
+  "他是我的医生。": "cat_11", "我家有一只猫。": "cat_12",
+  "你今年几岁了？": "cat_13", "明天星期几？": "cat_14",
+  "我在学校学习。": "cat_15", "妈妈在打电话。": "cat_16",
+  "今天下雨了。": "cat_17", "我有三本书。": "cat_18",
+  "我们都会说汉语！": "cat_19"
+};
+// === КОНЕЦ БЛОКА 12 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 13 ИЗ 25: ПАМЯТЬ ПРОГРЕССА, ЦЕЛЬ ДНЯ И ЕЖЕДНЕВНАЯ СЕРИЯ ===
+const allWords = levels.flatMap(l => l.words);
+const memStore = {};
+function storeGet(k, def) { try { const v = localStorage.getItem(k); return v !== null ? v : (memStore[k] ?? def); } catch(e) { return memStore[k] ?? def; } }
+function storeSet(k, v) { memStore[k] = String(v); try { localStorage.setItem(k, String(v)); } catch(e) {} }
+
+let curLang = storeGet('panda_lang_v1', 'ru');
+if (curLang !== 'ru' && curLang !== 'en') curLang = 'ru';
+function t(key) { return (UI_TEXT[curLang] && UI_TEXT[curLang][key]) || UI_TEXT.ru[key] || key; }
+function wordMeaning(w) { return curLang === 'en' ? w.en : w.ru; }
+
+let coins = parseInt(storeGet('panda_coins_v1', '0'), 10) || 0;
+let unlockedCats = [];
+try { unlockedCats = JSON.parse(storeGet('panda_cats_v1', '[]')); } catch(e) { unlockedCats = []; }
+let levelStars = {};
+try { levelStars = JSON.parse(storeGet('panda_stars_v1', '{}')); } catch(e) { levelStars = {}; }
+let dailyBest = parseInt(storeGet('panda_daily_best_v1', '0'), 10) || 0;
+let streakDays = parseInt(storeGet('panda_streak_v1', '1'), 10) || 1;
+
+function getTodayKey() {
+  const now = new Date();
+  return now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+}
+
+let dailyGoalCount = parseInt(storeGet('panda_goal_cnt_' + getTodayKey(), '0'), 10) || 0;
+let dailyGoalClaimed = storeGet('panda_goal_done_' + getTodayKey(), '0') === '1';
+
+function addDailyProgress(step = 1) {
+  const key = getTodayKey();
+  dailyGoalCount += step;
+  storeSet('panda_goal_cnt_' + key, dailyGoalCount);
+  if (dailyGoalCount >= 10 && !dailyGoalClaimed) {
+    dailyGoalClaimed = true;
+    storeSet('panda_goal_done_' + key, '1');
+    coins += 30;
+    saveCoins();
+    setTimeout(() => {
+      showModal({
+        title: curLang === 'en' ? '🎯 Daily Goal Reached!' : '🎯 Цель дня выполнена!',
+        text: curLang === 'en'
+          ? 'You practiced 10 words today! Bonus reward: +30 🪙.'
+          : 'Ты выучил 10 слов за сегодня! Бонусная награда: +30 🪙.'
+      });
+    }, 350);
+  }
+}
+
+let hardcoreMode = false, soundOn = false;
+let hasMilk = false, hasTime = false;
+let currentLvlIdx = 0, activePool = [], maxRounds = 8, roundNum = 0;
+let score = 0, combo = 0, pandaPos = 10, catPos = 0;
+let timer = null, timeLeft = 10, currentTarget = null;
+let mistakesList = [], savedMistakes = [], lastShareText = '';
+let audioCtx = null, bgmTimer = null, bgmStep = 0;
+let currentVoiceAudio = null;
+
+function checkDailyStreak() {
+  const now = new Date();
+  const todayStr = getTodayKey();
+  const lastVisit = storeGet('panda_last_visit_v1', '');
+  if (lastVisit === todayStr) return;
+
+  const yest = new Date(now);
+  yest.setDate(yest.getDate() - 1);
+  const yestStr = yest.getFullYear() + '-' + (yest.getMonth() + 1) + '-' + yest.getDate();
+
+  streakDays = (lastVisit === yestStr) ? (streakDays + 1) : 1;
+  storeSet('panda_streak_v1', streakDays);
+  storeSet('panda_last_visit_v1', todayStr);
+
+  const bonus = Math.min(50, 10 + streakDays * 5);
+  coins += bonus;
+  storeSet('panda_coins_v1', coins);
+
+  setTimeout(() => {
+    showModal({
+      title: curLang === 'en' ? ('🔥 Streak: ' + streakDays + ' days in a row!') : ('🔥 Серия: ' + streakDays + ' дн. подряд!'),
+      text: curLang === 'en'
+        ? ('Welcome back to Panda & Cats! Your daily return bonus: +' + bonus + ' 🪙.')
+        : ('Добро пожаловать в «Панда и Коты»! Твой ежедневный бонус за возвращение: +' + bonus + ' 🪙.')
+    });
+  }, 450);
+}
+// === КОНЕЦ БЛОКА 13 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 14 ИЗ 25: ЗВУКОВЫЕ ЭФФЕКТЫ, ФОНОВАЯ МУЗЫКА И ОЗВУЧКА ===
+if ('speechSynthesis' in window) {
+  try { window.speechSynthesis.getVoices(); } catch(e) {}
+}
+
+function vibro(ms) {
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e) {}
+}
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playSfx(type) {
+  if (!soundOn) return;
+  try {
+    ensureAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === 'ok') { osc.frequency.setValueAtTime(523, now); osc.frequency.exponentialRampToValueAtTime(784, now + 0.16); }
+    else if (type === 'err') { osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(140, now + 0.22); }
+    else { osc.frequency.setValueAtTime(440, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.35); }
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+    osc.start(now); osc.stop(now + 0.36);
+  } catch(e) {}
+}
+
+function startBgm() {
+  stopBgm();
+  const notes = [261.6, 293.7, 329.6, 392.0, 440.0, 392.0, 329.6, 293.7];
+  bgmTimer = setInterval(() => {
+    if (!soundOn || document.hidden) return;
+    try {
+      ensureAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      osc.frequency.setValueAtTime(notes[bgmStep % notes.length], now);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      osc.start(now); osc.stop(now + 0.45);
+      bgmStep++;
+    } catch(e) {}
+  }, 480);
+}
+
+function stopBgm() {
+  if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (currentVoiceAudio) currentVoiceAudio.pause();
+    if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+  } else if (soundOn && audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+});
+
+function playSystemTTS(text) {
+  if ('speechSynthesis' in window) {
+    try {
+      const voices = window.speechSynthesis.getVoices();
+      const zhVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('zh'));
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.85;
+      if (zhVoice) u.voice = zhVoice;
+      window.speechSynthesis.speak(u);
+    } catch(e) {}
+  }
+}
+
+function speakZh(text) {
+  const fileName = audioMap[text];
+  if (currentVoiceAudio) {
+    currentVoiceAudio.pause();
+    currentVoiceAudio.currentTime = 0;
+  }
+  if (fileName) {
+    const localAudio = new Audio('audio/' + fileName + '.mp3');
+    currentVoiceAudio = localAudio;
+    let fallbackDone = false;
+    const goFallback = () => { if (!fallbackDone) { fallbackDone = true; playSystemTTS(text); } };
+    localAudio.onerror = goFallback;
+    const p = localAudio.play();
+    if (p !== undefined) p.catch(goFallback);
+    return;
+  }
+  playSystemTTS(text);
+}
+// === КОНЕЦ БЛОКА 14 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 15 ИЗ 25: МОДАЛЬНЫЕ ОКНА, ФУНКЦИИ ВК (ПРИГЛАШЕНИЯ И ПОСТ НА СТЕНУ), ЭКРАНЫ И ЛАВКА ===
+function showModal(opts) {
+  const ov = document.getElementById('app-modal');
+  const titleEl = document.getElementById('modal-title');
+  const textEl = document.getElementById('modal-text');
+  const inputEl = document.getElementById('modal-input');
+  const okBtn = document.getElementById('modal-ok');
+  const cancelBtn = document.getElementById('modal-cancel');
+
+  titleEl.innerText = opts.title || (curLang === 'en' ? 'Message' : 'Сообщение');
+  textEl.innerHTML = opts.html || opts.text || '';
+
+  if (opts.input !== undefined) {
+    inputEl.style.display = 'block';
+    inputEl.value = opts.input;
+  } else {
+    inputEl.style.display = 'none';
+  }
+  cancelBtn.style.display = opts.showCancel ? 'inline-block' : 'none';
+  okBtn.style.display = opts.hideOk ? 'none' : 'inline-block';
+  okBtn.innerText = opts.okText || (curLang === 'en' ? 'OK' : 'ОК');
+  cancelBtn.innerText = opts.cancelText || (curLang === 'en' ? 'Cancel' : 'Отмена');
+
+  ov.classList.add('open');
+  if (opts.selectAll && opts.input !== undefined) {
+    setTimeout(() => { inputEl.focus(); inputEl.select(); }, 50);
+  }
+
+  okBtn.onclick = () => {
+    ov.classList.remove('open');
+    if (opts.onOk) opts.onOk(inputEl.value);
+  };
+  cancelBtn.onclick = () => {
+    ov.classList.remove('open');
+    if (opts.onCancel) opts.onCancel();
+  };
+}
+
+function inviteFriendsVK() {
+  if (window.vkBridge && vkBridge.isWebView && vkBridge.isWebView()) {
+    vkBridge.send('VKWebAppShowInviteBox', {}).catch(() => {
+      openExternal(vkUrl);
+    });
+  } else if (window.vkBridge) {
+    vkBridge.send('VKWebAppShowInviteBox', {}).catch(() => {
+      openExternal(vkUrl);
+    });
+  } else {
+    openExternal(vkUrl);
+  }
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function saveCoins() {
+  storeSet('panda_coins_v1', coins);
+  document.getElementById('coins-txt').innerText = coins;
+}
+
+function updateShopUI() {
+  let active = [];
+  if (hasMilk) active.push(t('boostMilkDesc'));
+  if (hasTime) active.push(t('boostTimeDesc'));
+  document.getElementById('boost-status').innerText = active.length ? (t('boostActive') + active.join(', ')) : t('boostNone');
+}
+
+function buyBoost(type) {
+  if (type === 'milk') {
+    if (hasMilk) return showModal({
+      title: curLang === 'en' ? '🥛 Already Active' : '🥛 Уже куплено',
+      text: curLang === 'en' ? 'Milk shield is already active for your next round!' : 'Молоко уже активно на следующий раунд!'
+    });
+    if (coins < 15) return showModal({
+      title: curLang === 'en' ? 'Not Enough Coins' : 'Недостаточно монет',
+      text: curLang === 'en' ? 'You need 15 🪙. Complete levels to earn coins!' : 'Нужно 15 🪙. Проходи уровни и зарабатывай монеты!'
+    });
+    coins -= 15; hasMilk = true;
+  } else if (type === 'time') {
+    if (hasTime) return showModal({
+      title: curLang === 'en' ? '⏳ Already Active' : '⏳ Уже куплено',
+      text: curLang === 'en' ? 'Extra time boost is already active!' : 'Дополнительное время уже активно!'
+    });
+    if (coins < 15) return showModal({
+      title: curLang === 'en' ? 'Not Enough Coins' : 'Недостаточно монет',
+      text: curLang === 'en' ? 'You need 15 🪙. Complete levels to earn coins!' : 'Нужно 15 🪙. Проходи уровни и зарабатывай монеты!'
+    });
+    coins -= 15; hasTime = true;
+  }
+  saveCoins();
+  updateShopUI();
+  playSfx('ok');
+  vibro(30);
+}
+
+function toggleHardcore() {
+  hardcoreMode = !hardcoreMode;
+  const btn = document.getElementById('hardcore-toggle');
+  btn.innerText = hardcoreMode ? t('hardcoreOn') : t('hardcoreOff');
+  btn.className = hardcoreMode ? 'btn btn-orange btn-small' : 'btn btn-gray btn-small';
+}
+
+function toggleMusic() {
+  soundOn = !soundOn;
+  document.getElementById('music-toggle-menu').innerText = soundOn ? '🔊' : '🔇';
+  document.getElementById('music-toggle-game').innerText = soundOn ? '🔊' : '🔇';
+  if (soundOn) { ensureAudio(); playSfx('ok'); startBgm(); }
+  else { stopBgm(); }
+}
+// === КОНЕЦ БЛОКА 15 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 16 ИЗ 25: ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА RU/EN И ОТРИСОВКА ГЛАВНОГО МЕНЮ ===
+function applyLanguageUI() {
+  document.documentElement.lang = curLang;
+  document.getElementById('lang-toggle-btn').innerText = curLang === 'en' ? '🌐 EN / RU' : '🌐 RU / EN';
+  document.getElementById('t-app-title').innerText = t('title');
+  document.getElementById('t-app-sub').innerText = t('sub');
+  document.getElementById('t-days-unit').innerText = t('days');
+  document.getElementById('t-progress-label').innerText = t('progressLabel');
+  document.getElementById('t-daily-goal-label').innerText = t('dailyGoalLabel');
+  document.getElementById('t-shop-title').innerText = t('shopTitle');
+  document.getElementById('buy-milk').innerText = t('milkBtn');
+  document.getElementById('buy-time').innerText = t('timeBtn');
+  document.getElementById('t-daily-btn').innerText = t('dailyBtn');
+  document.getElementById('t-mix-btn').innerText = t('mixBtn');
+  document.getElementById('hardcore-toggle').innerText = hardcoreMode ? t('hardcoreOn') : t('hardcoreOff');
+  document.getElementById('t-album-btn').innerText = t('albumBtn');
+  document.getElementById('t-builder-btn').innerText = t('builderBtn');
+  document.getElementById('t-grammar-btn').innerText = t('grammarBtn');
+  document.getElementById('vk-tutor-menu').innerText = t('vkTutorBtn');
+  document.getElementById('btn-vk-invite-menu').innerText = t('vkInviteBtn');
+  document.getElementById('t-mail-label').innerText = t('mailLabel');
+  document.getElementById('t-save-code').innerText = t('saveCode');
+  document.getElementById('t-load-code').innerText = t('loadCode');
+  document.getElementById('t-reset-code').innerText = t('resetCode');
+  document.getElementById('btn-privacy').innerText = t('privacyBtn');
+
+  document.getElementById('t-study-sub').innerText = t('studySub');
+  document.getElementById('btn-study-play').innerText = t('studyPlay');
+  document.getElementById('btn-back-study').innerText = t('backMenu');
+  document.getElementById('btn-back-game').innerText = t('backShort');
+  document.getElementById('t-round-label').innerText = t('roundLabel');
+  document.getElementById('t-score-label').innerText = t('scoreLabel');
+  document.getElementById('t-duel-cat').innerText = t('duelCat');
+  document.getElementById('t-duel-panda').innerText = t('duelPanda');
+
+  document.getElementById('t-album-title').innerText = t('albumTitle');
+  document.getElementById('t-album-sub').innerText = t('albumSub');
+  document.getElementById('btn-back-album').innerText = t('backAlbum');
+  document.getElementById('btn-back-builder').innerText = t('backShort');
+  document.getElementById('t-phrase-label').innerText = t('phraseLabel');
+  document.getElementById('t-phrase-reward').innerText = t('phraseReward');
+  document.getElementById('t-build-prompt').innerText = t('buildPrompt');
+  document.getElementById('b-check-btn').innerText = t('checkPhraseBtn');
+
+  document.getElementById('t-retry-btn').innerText = t('retryBtn');
+  document.getElementById('btn-restart-end').innerText = t('restartBtn');
+  document.getElementById('btn-share-end').innerText = t('shareBtn');
+  document.getElementById('btn-album-end').innerText = t('albumEndBtn');
+  document.getElementById('btn-menu-end').innerText = t('menuEndBtn');
+  document.getElementById('vk-tutor-end').innerText = t('vkTutorBtn');
+  document.getElementById('btn-vk-invite-end').innerText = t('vkInviteBtn');
+  document.getElementById('t-mail-end').innerText = t('mailLabel');
+}
+
+function toggleLanguage() {
+  curLang = (curLang === 'ru') ? 'en' : 'ru';
+  storeSet('panda_lang_v1', curLang);
+  initMenu();
+  if (document.getElementById('album-screen').classList.contains('active')) openAlbum();
+  if (document.getElementById('study-screen').classList.contains('active')) openStudy(currentLvlIdx);
+  if (document.getElementById('builder-screen').classList.contains('active') && currentS) {
+    document.getElementById('b-ru-task').innerText = curLang === 'en' ? currentS.en : currentS.ru;
+    renderBuilder();
+  }
+}
+
+function getDailyPool() {
+  const d = new Date();
+  const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  const copy = allWords.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = (seed * (i + 7)) % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 10);
+}
+
+function renderStars(count) {
+  return '⭐'.repeat(count) + '☆'.repeat(3 - count);
+}
+
+function initMenu() {
+  applyLanguageUI();
+  document.getElementById('hero-panda-icon').innerHTML = getPandaSVG(64, 'happy');
+  document.getElementById('streak-txt').innerText = streakDays;
+  document.getElementById('coins-txt').innerText = coins;
+  document.getElementById('cats-badge').innerText = unlockedCats.length + '/' + catsAlbum.length;
+  const totalStars = Object.values(levelStars).reduce((a, b) => a + b, 0);
+  document.getElementById('stars-badge').innerText = totalStars + '/' + (levels.length * 3);
+  document.getElementById('daily-best-txt').innerText = dailyBest;
+
+  let learnedCount = 0;
+  levels.forEach((lvl, idx) => {
+    if ((levelStars[idx] || 0) > 0) learnedCount += lvl.words.length;
+  });
+  const totalUnique = allWords.length;
+  document.getElementById('words-progress-txt').innerText = learnedCount + ' / ' + totalUnique;
+  document.getElementById('words-progress-bar').style.width = Math.min(100, Math.round((learnedCount / totalUnique) * 100)) + '%';
+
+  const shownGoal = Math.min(10, dailyGoalCount);
+  document.getElementById('daily-goal-txt').innerText = shownGoal + ' / 10' + (dailyGoalClaimed ? ' ✅' : '');
+  document.getElementById('daily-goal-bar').style.width = (shownGoal * 10) + '%';
+
+  updateShopUI();
+
+  const grid = document.getElementById('levels-grid');
+  grid.innerHTML = '';
+  levels.forEach((lvl, idx) => {
+    const stars = levelStars[idx] || 0;
+    const rawName = curLang === 'en' ? lvl.nameEn : lvl.name;
+    const card = document.createElement('div');
+    card.className = 'lvl-card' + (stars > 0 ? ' done' : '');
+
+    const topDiv = document.createElement('div');
+    topDiv.className = 'lvl-top';
+    topDiv.innerText = t('lvlPrefix') + (idx + 1) + '  ' + renderStars(stars);
+
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'lvl-name';
+    nameDiv.innerText = rawName.replace(/^\d+\.\s*/, '');
+
+    const actDiv = document.createElement('div');
+    actDiv.className = 'lvl-actions';
+
+    const playBtn = document.createElement('button');
+    playBtn.className = 'lvl-play';
+    playBtn.innerText = t('playBtn');
+    playBtn.onclick = () => startLevel(idx);
+
+    const studyBtn = document.createElement('button');
+    studyBtn.className = 'lvl-study';
+    studyBtn.title = t('studyTip');
+    studyBtn.innerText = '📖';
+    studyBtn.onclick = () => openStudy(idx);
+
+    actDiv.appendChild(playBtn);
+    actDiv.appendChild(studyBtn);
+    card.appendChild(topDiv);
+    card.appendChild(nameDiv);
+    card.appendChild(actDiv);
+    grid.appendChild(card);
+  });
+}
+// === КОНЕЦ БЛОКА 16 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 17 ИЗ 25: ЭКРАН ИЗУЧЕНИЯ СЛОВ И ЗАПУСК ПОГОНИ С ГЕНЕРАЦИЕЙ ВОПРОСОВ ===
+let activeCatSkinIdx = 0;
+
+function openStudy(idx) {
+  currentLvlIdx = idx;
+  const lvl = levels[idx];
+  const rawName = curLang === 'en' ? lvl.nameEn : lvl.name;
+  document.getElementById('study-title').innerText = '📖 ' + rawName;
+  const list = document.getElementById('study-list');
+  list.innerHTML = '';
+
+  lvl.words.forEach(w => {
+    const item = document.createElement('div');
+    item.className = 'study-item';
+
+    const leftDiv = document.createElement('div');
+    const hzDiv = document.createElement('div');
+    hzDiv.className = 'study-hz';
+    hzDiv.innerText = w.hz;
+    const pyDiv = document.createElement('div');
+    pyDiv.className = 'study-py';
+    pyDiv.innerText = w.py;
+    leftDiv.appendChild(hzDiv);
+    leftDiv.appendChild(pyDiv);
+
+    const rightDiv = document.createElement('div');
+    rightDiv.className = 'study-ru';
+    rightDiv.innerText = '🔊 ' + wordMeaning(w);
+
+    item.appendChild(leftDiv);
+    item.appendChild(rightDiv);
+    item.onclick = () => speakZh(w.hz);
+    list.appendChild(item);
+  });
+  showScreen('study-screen');
+}
+
+function updateHud() {
+  document.getElementById('score-txt').innerText = score;
+  document.getElementById('combo-txt').innerText = 'x' + combo;
+  document.getElementById('panda-runner').style.left = Math.min(82, pandaPos) + '%';
+  document.getElementById('cat-runner').style.left = Math.min(80, catPos) + '%';
+}
+
+function setDuelMood(catMood = 'normal', pandaMood = 'normal') {
+  document.getElementById('duel-cat-box').innerHTML = getCatSVG(activeCatSkinIdx, 74, catMood);
+  document.getElementById('duel-panda-box').innerHTML = getPandaSVG(74, pandaMood, false);
+}
+
+function startLevel(idx) {
+  currentLvlIdx = idx;
+  score = 0; combo = 0; pandaPos = 10; catPos = 0;
+  mistakesList = [];
+
+  activeCatSkinIdx = idx >= 0 ? idx : Math.floor(Math.random() * catsAlbum.length);
+  document.getElementById('cat-runner').innerHTML = getCatSVG(activeCatSkinIdx, 50, 'normal');
+  document.getElementById('panda-runner').innerHTML = getPandaSVG(54, 'normal', true);
+  setDuelMood('normal', 'normal');
+
+  if (idx === -1) {
+    activePool = allWords.slice();
+    maxRounds = 12;
+  } else if (idx === -2) {
+    activePool = getDailyPool();
+    maxRounds = 10;
+  } else if (idx === -3) {
+    activePool = savedMistakes.slice();
+    maxRounds = activePool.length;
+  } else {
+    activePool = levels[idx].words.slice();
+    maxRounds = activePool.length;
+  }
+
+  roundNum = 0;
+  updateHud();
+  showScreen('game-screen');
+  nextRound();
+}
+
+function nextRound() {
+  if (pandaPos >= 92 || roundNum >= maxRounds) {
+    finishGame(true);
+    return;
+  }
+  if (catPos >= pandaPos - 2) {
+    finishGame(false);
+    return;
+  }
+
+  roundNum++;
+  document.getElementById('round-txt').innerText = roundNum + '/' + maxRounds;
+  setDuelMood('normal', 'normal');
+
+  const target = activePool[Math.floor(Math.random() * activePool.length)];
+  currentTarget = target;
+
+  const qType = Math.floor(Math.random() * 3);
+  const qEl = document.getElementById('question-word');
+  const hEl = document.getElementById('question-hint');
+
+  if (qType === 0) {
+    qEl.innerText = target.hz;
+    hEl.innerText = hardcoreMode ? t('hardcoreHint') : target.py;
+  } else if (qType === 1) {
+    qEl.innerText = wordMeaning(target);
+    hEl.innerText = t('chooseHzHint');
+  } else {
+    qEl.innerText = t('listenWord');
+    hEl.innerText = t('listenHint');
+    speakZh(target.hz);
+  }
+
+  let choices = [target];
+  let fallbackPool = activePool.length >= 4 ? activePool : allWords;
+  while (choices.length < 4) {
+    const candidate = fallbackPool[Math.floor(Math.random() * fallbackPool.length)];
+    if (!choices.some(c => c.hz === candidate.hz)) choices.push(candidate);
+  }
+  choices.sort(() => Math.random() - 0.5);
+
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  choices.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    if (qType === 0) {
+      const bEl = document.createElement('b');
+      bEl.innerText = wordMeaning(item);
+      btn.appendChild(bEl);
+    } else {
+      const hzSpan = document.createElement('span');
+      hzSpan.className = 'hz-big';
+      hzSpan.innerText = item.hz;
+      btn.appendChild(hzSpan);
+      if (!hardcoreMode) {
+        const pySpan = document.createElement('span');
+        pySpan.className = 'py-sub';
+        pySpan.innerText = item.py;
+        btn.appendChild(pySpan);
+      }
+    }
+    btn.onclick = () => checkAnswer(btn, item);
+    grid.appendChild(btn);
+  });
+
+  startTimer();
+}
+// === КОНЕЦ БЛОКА 17 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 18 ИЗ 25: ТАЙМЕР РАУНДА И ПРОВЕРКА ОТВЕТОВ С ЭМОЦИЯМИ ПЕРСОНАЖЕЙ ===
+function startTimer() {
+  clearInterval(timer);
+  const totalSec = hasTime ? 15 : 10;
+  timeLeft = totalSec;
+  hasTime = false;
+  updateShopUI();
+  const bar = document.getElementById('time-bar');
+  bar.style.width = '100%';
+
+  timer = setInterval(() => {
+    timeLeft -= 0.1;
+    bar.style.width = Math.max(0, (timeLeft / totalSec) * 100) + '%';
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      checkAnswer(null, { hz: '' });
+    }
+  }, 100);
+}
+
+function checkAnswer(btn, chosen) {
+  clearInterval(timer);
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (chosen.hz === currentTarget.hz) {
+    if (btn) btn.classList.add('correct');
+    playSfx('ok');
+    vibro(25);
+    speakZh(currentTarget.hz);
+    setDuelMood('sad', 'happy');
+    combo++;
+    score += 10 + (combo > 1 ? combo * 2 : 0);
+    pandaPos = Math.min(95, pandaPos + (100 / maxRounds));
+    addDailyProgress(1);
+  } else {
+    if (btn) btn.classList.add('wrong');
+    playSfx('err');
+    vibro([60, 40, 60]);
+    setDuelMood('happy', 'sad');
+    const card = document.getElementById('game-card');
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+
+    combo = 0;
+    if (!mistakesList.some(m => m.hz === currentTarget.hz)) {
+      mistakesList.push(currentTarget);
+    }
+    if (hasMilk) {
+      hasMilk = false;
+      updateShopUI();
+    } else {
+      catPos += 14;
+    }
+    const targetMeaning = wordMeaning(currentTarget);
+    allBtns.forEach(b => {
+      if (b.innerText.includes(targetMeaning) || b.innerText.includes(currentTarget.hz)) {
+        b.classList.add('correct');
+      }
+    });
+  }
+
+  updateHud();
+  setTimeout(() => {
+    if (catPos >= pandaPos - 2) finishGame(false);
+    else nextRound();
+  }, 950);
+}
+// === КОНЕЦ БЛОКА 18 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 19 ИЗ 25: ФИНАЛ РАУНДА И ФОРМИРОВАНИЕ ТЕКСТА ДЛЯ ПОСТА НА СТЕНУ ВК ===
+function finishGame(win) {
+  clearInterval(timer);
+  hasMilk = false;
+  hasTime = false;
+  updateShopUI();
+  const banner = document.getElementById('unlocked-banner');
+  const mBox = document.getElementById('mistakes-box');
+  const retryBtn = document.getElementById('btn-retry-mistakes');
+  const starsEl = document.getElementById('end-stars');
+  banner.style.display = 'none';
+  banner.innerHTML = '';
+  mBox.style.display = 'none';
+  mBox.innerHTML = '';
+
+  if (mistakesList.length > 0) {
+    mBox.style.display = 'block';
+    const titleB = document.createElement('b');
+    titleB.innerText = t('repeatWords') + ' (' + mistakesList.length + '):';
+    mBox.appendChild(titleB);
+
+    mistakesList.forEach(w => {
+      const row = document.createElement('div');
+      row.style.marginTop = '4px';
+      row.innerText = '• ' + w.hz + ' (' + w.py + ') — ' + wordMeaning(w);
+      mBox.appendChild(row);
+    });
+
+    savedMistakes = mistakesList.slice();
+    document.getElementById('mistakes-count-btn').innerText = savedMistakes.length;
+    retryBtn.style.display = 'block';
+  } else {
+    retryBtn.style.display = 'none';
+  }
+
+  showScreen('end-screen');
+  if (win) {
+    playSfx('win');
+    vibro([40, 50, 80]);
+    const earnedStars = mistakesList.length === 0 ? 3 : (mistakesList.length <= 2 ? 2 : 1);
+    starsEl.style.display = 'block';
+    starsEl.innerText = renderStars(earnedStars);
+
+    const earned = Math.round((25 + Math.floor(score / 10) + earnedStars * 5) * (hardcoreMode ? 1.5 : 1));
+    coins += earned;
+    saveCoins();
+
+    if (currentLvlIdx === -2 && score > dailyBest) {
+      dailyBest = score;
+      storeSet('panda_daily_best_v1', dailyBest);
+    }
+
+    if (currentLvlIdx >= 0) {
+      const prevStars = levelStars[currentLvlIdx] || 0;
+      if (earnedStars > prevStars) {
+        levelStars[currentLvlIdx] = earnedStars;
+        storeSet('panda_stars_v1', JSON.stringify(levelStars));
+      }
+    }
+
+    document.getElementById('end-emoji').innerHTML = '🏆' + getPandaSVG(84, 'happy') + '🍵';
+    document.getElementById('end-title').innerText = t('winTitle');
+    document.getElementById('end-text').innerText = curLang === 'en'
+      ? ('Awesome delivery! Score: ' + score + '. Coins earned: +' + earned + ' 🪙.')
+      : ('Отличная доставка! Очков: ' + score + '. Заработано монет: +' + earned + ' 🪙.');
+
+    if (currentLvlIdx >= 0 && !unlockedCats.includes(currentLvlIdx)) {
+      unlockedCats.push(currentLvlIdx);
+      storeSet('panda_cats_v1', JSON.stringify(unlockedCats));
+      const cat = catsAlbum[currentLvlIdx];
+      const catName = curLang === 'en' ? cat.nameEn : cat.name;
+      const catPhrase = curLang === 'en' ? cat.en : cat.ru;
+      banner.style.display = 'block';
+      banner.innerHTML = getCatSVG(currentLvlIdx, 76, 'happy');
+      const infoDiv = document.createElement('div');
+      infoDiv.style.marginTop = '6px';
+      infoDiv.innerText = t('newCatUnlocked') + ' ' + catName + '!\n«' + cat.hz + '» — ' + catPhrase;
+      banner.appendChild(infoDiv);
+    }
+    lastShareText = curLang === 'en'
+      ? ('🐼 Panda & Cats (HSK 1): Order delivered! Score: ' + score + ' (Cats: ' + unlockedCats.length + '/' + catsAlbum.length + '). Learning Chinese in VK!')
+      : ('🐼 Панда и Коты (HSK 1): Заказ доставлен! Очков: ' + score + ' (Котов: ' + unlockedCats.length + '/' + catsAlbum.length + '). Учу китайский ВКонтакте!');
+  } else {
+    playSfx('err');
+    starsEl.style.display = 'none';
+    const thiefIdx = currentLvlIdx >= 0 ? currentLvlIdx : 0;
+    document.getElementById('end-emoji').innerHTML = getCatSVG(thiefIdx, 84, 'happy') + '😋🥟';
+    document.getElementById('end-title').innerText = t('loseTitle');
+    document.getElementById('end-text').innerText = curLang === 'en'
+      ? ('The sneaky cat caught the scooter! Score: ' + score + '. Try again!')
+      : ('Хитрый кот догнал скутер! Очков: ' + score + '. Попробуй ещё раз!');
+    lastShareText = curLang === 'en'
+      ? ('🐈 Panda & Cats (HSK 1): Cats stole the dumplings! My score: ' + score + ' pts. Learning Chinese in VK!')
+      : ('🐈 Панда и Коты (HSK 1): Коты перехватили пельмени! Мой счёт: ' + score + ' очков. Учу китайский ВКонтакте!');
+  }
+}
+// === КОНЕЦ БЛОКА 19 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 20 ИЗ 25: ОТКРЫТИЕ И ОТРИСОВКА АЛЬБОМА КОТОВ ===
+function openAlbum() {
+  showScreen('album-screen');
+  document.getElementById('album-count').innerText = unlockedCats.length + ' / ' + catsAlbum.length;
+  const grid = document.getElementById('album-grid');
+  grid.innerHTML = '';
+  catsAlbum.forEach((cat, idx) => {
+    const unlocked = unlockedCats.includes(idx);
+    const card = document.createElement('div');
+    card.className = 'cat-card' + (unlocked ? ' unlocked' : '');
+
+    const avaDiv = document.createElement('div');
+    avaDiv.className = 'cat-ava';
+
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'cat-name';
+
+    const phraseDiv = document.createElement('div');
+    phraseDiv.className = 'cat-phrase';
+
+    if (unlocked) {
+      avaDiv.innerHTML = getCatSVG(idx, 82, 'normal');
+      nameDiv.innerText = curLang === 'en' ? cat.nameEn : cat.name;
+      const hzB = document.createElement('b');
+      hzB.innerText = cat.hz;
+      phraseDiv.appendChild(hzB);
+      phraseDiv.appendChild(document.createElement('br'));
+      phraseDiv.appendChild(document.createTextNode(curLang === 'en' ? cat.en : cat.ru));
+
+      card.onclick = () => {
+        const svg = card.querySelector('.duo-char');
+        if (svg) { svg.classList.remove('happy'); void svg.offsetWidth; svg.classList.add('happy'); }
+        speakZh(cat.hz);
+      };
+    } else {
+      avaDiv.innerText = '❓';
+      nameDiv.innerText = t('catLocked') + (idx + 1);
+      phraseDiv.innerText = t('passLvl') + (idx + 1);
+    }
+
+    card.appendChild(avaDiv);
+    card.appendChild(nameDiv);
+    card.appendChild(phraseDiv);
+    grid.appendChild(card);
+  });
+}
+// === КОНЕЦ БЛОКА 20 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 21 ИЗ 25: БАЗА ПРЕДЛОЖЕНИЙ ДЛЯ КОНСТРУКТОРА ФРАЗ (RU/EN) ===
+const sentences = [
+  { ru: "Привет! Я Сяобао.", en: "Hello! I am Xiaobao.", full: "你好！我是小宝。", parts: [{hz:"你好",py:"nǐ hǎo"},{hz:"我",py:"wǒ"},{hz:"是",py:"shì"},{hz:"小宝",py:"Xiǎobǎo"}] },
+  { ru: "Это мой дом.", en: "This is my home.", full: "这是我的家。", parts: [{hz:"这",py:"zhè"},{hz:"是",py:"shì"},{hz:"我的",py:"wǒ de"},{hz:"家",py:"jiā"}] },
+  { ru: "У меня три яблока.", en: "I have three apples.", full: "我有三个苹果。", parts: [{hz:"我",py:"wǒ"},{hz:"有",py:"yǒu"},{hz:"三个",py:"sān gè"},{hz:"苹果",py:"píngguǒ"}] },
+  { ru: "Я люблю пить чай.", en: "I like drinking tea.", full: "我喜欢喝茶。", parts: [{hz:"我",py:"wǒ"},{hz:"喜欢",py:"xǐhuan"},{hz:"喝",py:"hē"},{hz:"茶",py:"chá"}] },
+  { ru: "Который сейчас час?", en: "What time is it now?", full: "现在几点了？", parts: [{hz:"现在",py:"xiànzài"},{hz:"几",py:"jǐ"},{hz:"点",py:"diǎn"},{hz:"了",py:"le"}] },
+  { ru: "Я хочу поехать в Пекин.", en: "I want to go to Beijing.", full: "我想去北京。", parts: [{hz:"我",py:"wǒ"},{hz:"想",py:"xiǎng"},{hz:"去",py:"qù"},{hz:"北京",py:"Běijīng"}] },
+  { ru: "Я люблю учить китайский.", en: "I love studying Chinese.", full: "我爱学习汉语。", parts: [{hz:"我",py:"wǒ"},{hz:"爱",py:"ài"},{hz:"学习",py:"xuéxí"},{hz:"汉语",py:"Hànyǔ"}] },
+  { ru: "Эта одежда очень красивая.", en: "These clothes are very pretty.", full: "这件衣服很漂亮。", parts: [{hz:"这件",py:"zhè jiàn"},{hz:"衣服",py:"yīfu"},{hz:"很",py:"hěn"},{hz:"漂亮",py:"piàoliang"}] },
+  { ru: "Сегодня очень жарко.", en: "Today's weather is very hot.", full: "今天天气很热。", parts: [{hz:"今天",py:"jīntiān"},{hz:"天气",py:"tiānqì"},{hz:"很",py:"hěn"},{hz:"热",py:"rè"}] },
+  { ru: "Он мой врач.", en: "He is my doctor.", full: "他是我的医生。", parts: [{hz:"他",py:"tā"},{hz:"是",py:"shì"},{hz:"我的",py:"wǒ de"},{hz:"医生",py:"yīshēng"}] },
+  { ru: "У меня дома есть кошка.", en: "There is a cat at my home.", full: "我家有一只猫。", parts: [{hz:"我家",py:"wǒ jiā"},{hz:"有",py:"yǒu"},{hz:"一只",py:"yī zhī"},{hz:"猫",py:"māo"}] },
+  { ru: "Сколько тебе лет?", en: "How old are you this year?", full: "你今年几岁了？", parts: [{hz:"你",py:"nǐ"},{hz:"今年",py:"jīnnián"},{hz:"几岁",py:"jǐ suì"},{hz:"了",py:"le"}] },
+  { ru: "Я учусь в школе.", en: "I study at school.", full: "我在学校学习。", parts: [{hz:"我",py:"wǒ"},{hz:"在",py:"zài"},{hz:"学校",py:"xuéxiào"},{hz:"学习",py:"xuéxí"}] },
+  { ru: "Мама говорит по телефону.", en: "Mom is making a phone call.", full: "妈妈在打电话。", parts: [{hz:"妈妈",py:"māma"},{hz:"在",py:"zài"},{hz:"打",py:"dǎ"},{hz:"电话",py:"diànhuà"}] },
+  { ru: "Сегодня идёт дождь.", en: "It is raining today.", full: "今天下雨了。", parts: [{hz:"今天",py:"jīntiān"},{hz:"下",py:"xià"},{hz:"雨",py:"yǔ"},{hz:"了",py:"le"}] },
+  { ru: "У меня есть три книги.", en: "I have three books.", full: "我有三本书。", parts: [{hz:"我",py:"wǒ"},{hz:"有",py:"yǒu"},{hz:"三本",py:"sān běn"},{hz:"书",py:"shū"}] },
+  { ru: "Мы все умеем говорить по-китайски.", en: "We can all speak Chinese.", full: "我们都会说汉语。", parts: [{hz:"我们",py:"wǒmen"},{hz:"都",py:"dōu"},{hz:"会",py:"huì"},{hz:"说汉语",py:"shuō Hànyǔ"}] },
+  { ru: "Кто он такой?", en: "Who is he?", full: "他是谁？", parts: [{hz:"他",py:"tā"},{hz:"是",py:"shì"},{hz:"谁",py:"shéi"}] },
+  { ru: "Что ты хочешь купить?", en: "What do you want to buy?", full: "你想买什么？", parts: [{hz:"你",py:"nǐ"},{hz:"想",py:"xiǎng"},{hz:"买",py:"mǎi"},{hz:"什么",py:"shénme"}] },
+  { ru: "Завтра я не иду в магазин.", en: "Tomorrow I am not going to the shop.", full: "明天我不去商店。", parts: [{hz:"明天",py:"míngtiān"},{hz:"我",py:"wǒ"},{hz:"不去",py:"bú qù"},{hz:"商店",py:"shāngdiàn"}] }
+];
+// === КОНЕЦ БЛОКА 21 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 22 ИЗ 25: ЛОГИКА КОНСТРУКТОРА ФРАЗ И ПРОВЕРКА ПОРЯДКА СЛОВ ===
+let bDeck = [], bIdx = 0, currentS = null, chosenIdx = [], bLocked = false;
+
+function startBuilder() {
+  bDeck = sentences.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+  bIdx = 0;
+  showScreen('builder-screen');
+  loadSentence();
+}
+
+function loadSentence() {
+  if (bIdx >= bDeck.length) {
+    showModal({
+      title: curLang === 'en' ? '🎉 Phrase Practice Complete!' : '🎉 Тренировка фраз завершена!',
+      text: curLang === 'en'
+        ? 'Great job! You built all 10 HSK 1 sentences.'
+        : 'Отличная работа! Ты собрал все 10 предложений HSK 1.',
+      onOk: goMenu
+    });
+    return;
+  }
+  bLocked = false;
+  currentS = bDeck[bIdx];
+  chosenIdx = [];
+  document.getElementById('b-num').innerText = (bIdx + 1) + '/' + bDeck.length;
+  document.getElementById('b-ru-task').innerText = curLang === 'en' ? currentS.en : currentS.ru;
+  document.getElementById('b-feedback').innerText = '';
+  currentS._shuffled = currentS.parts.map((p, i) => ({ ...p, origIdx: i })).sort(() => Math.random() - 0.5);
+  renderBuilder();
+}
+
+function renderBuilder() {
+  const slotsEl = document.getElementById('b-slots');
+  const poolEl = document.getElementById('b-pool');
+  slotsEl.innerHTML = '';
+  poolEl.innerHTML = '';
+
+  if (chosenIdx.length === 0) {
+    const hintSpan = document.createElement('span');
+    hintSpan.style.color = '#A1887F';
+    hintSpan.style.fontSize = '13px';
+    hintSpan.innerText = t('buildPlaceholder');
+    slotsEl.appendChild(hintSpan);
+  } else {
+    chosenIdx.forEach((shufPos, slotPos) => {
+      const item = currentS._shuffled[shufPos];
+      const btn = document.createElement('button');
+      btn.className = 'tile-btn in-slot';
+      btn.appendChild(document.createTextNode(item.hz));
+      if (!hardcoreMode) {
+        const pySpan = document.createElement('span');
+        pySpan.className = 'tile-py';
+        pySpan.innerText = item.py;
+        btn.appendChild(pySpan);
+      }
+      btn.onclick = () => { if (!bLocked) { chosenIdx.splice(slotPos, 1); renderBuilder(); } };
+      slotsEl.appendChild(btn);
+    });
+  }
+
+  currentS._shuffled.forEach((item, shufPos) => {
+    const btn = document.createElement('button');
+    btn.className = 'tile-btn' + (chosenIdx.includes(shufPos) ? ' used' : '');
+    btn.appendChild(document.createTextNode(item.hz));
+    if (!hardcoreMode) {
+      const pySpan = document.createElement('span');
+      pySpan.className = 'tile-py';
+      pySpan.innerText = item.py;
+      btn.appendChild(pySpan);
+    }
+    btn.onclick = () => {
+      if (!bLocked && !chosenIdx.includes(shufPos)) {
+        chosenIdx.push(shufPos);
+        speakZh(item.hz);
+        renderBuilder();
+      }
+    };
+    poolEl.appendChild(btn);
+  });
+}
+
+document.getElementById('b-check-btn').onclick = () => {
+  if (bLocked || chosenIdx.length === 0) return;
+  const built = chosenIdx.map(i => currentS._shuffled[i].hz).join('');
+  const target = currentS.parts.map(p => p.hz).join('');
+  const fb = document.getElementById('b-feedback');
+  if (built === target) {
+    bLocked = true;
+    playSfx('ok');
+    vibro(30);
+    speakZh(currentS.full);
+    coins += 15;
+    saveCoins();
+    addDailyProgress(1);
+    fb.style.color = '#2E7D32';
+    fb.innerText = t('phraseOk');
+    setTimeout(() => { bIdx++; loadSentence(); }, 1300);
+  } else {
+    playSfx('err');
+    vibro([50, 40, 50]);
+    const card = document.getElementById('builder-card');
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    fb.style.color = '#C62828';
+    fb.innerText = t('phraseErr');
+  }
+};
+// === КОНЕЦ БЛОКА 22 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 23 ИЗ 25: ДВУЯЗЫЧНАЯ ГРАММАТИКА HSK 1 (RU/EN) И ПУБЛИКАЦИЯ РЕЗУЛЬТАТА НА СТЕНУ ВК ===
+function openGrammar() {
+  const rules = curLang === 'en' ? [
+    { head: '1. Word Order:', body: 'Subject + Time/Place + Verb + Object.', ex: '我今天在学校学习。 (I study at school today.)' },
+    { head: '2. Questions with 吗 (ma):', body: 'Placed at the very end of a statement.', ex: '你喜欢喝茶吗？ (Do you like drinking tea?)' },
+    { head: '3. Linking Verb 是 (shì):', body: '"To be" (used before nouns, never before adjectives!).', ex: '他是老师。 (He is a teacher.)' },
+    { head: '4. Possessive Particle 的 (de):', body: 'Shows possession ("my", "your").', ex: '我的书 / 妈妈的猫 (my book / mom\'s cat)' },
+    { head: '5. Negation 不 (bù) & 没 (méi):', body: '不 for present/future, 没 for past & verb 有.', ex: '我不去。 / 我没有钱。 (I won\'t go. / I have no money.)' },
+    { head: '6. Measure Word 个 (gè):', body: 'Placed between a number and a noun.', ex: '三个苹果 / 一个人 (three apples / one person)' }
+  ] : [
+    { head: '1. Порядок слов:', body: 'Подлежащее + Время/Место + Сказуемое + Дополнение.', ex: '我今天在学校学习。 (Я сегодня в школе учусь.)' },
+    { head: '2. Вопросы с 吗 (ma):', body: 'Ставится в самый конец утвердительного предложения.', ex: '你喜欢喝茶吗？ (Ты любишь пить чай?)' },
+    { head: '3. Связка 是 (shì):', body: '«Быть, являться» (для существительных, не для прилагательных!).', ex: '他是老师。 (Он — учитель.)' },
+    { head: '4. Притяжательная частица 的 (de):', body: 'Обозначает принадлежность («мой, твой»).', ex: '我的书 / 妈妈的猫 (моя книга / мамина кошка)' },
+    { head: '5. Отрицание 不 (bù) и 没 (méi):', body: '不 — для настоящего и будущего, 没 — для прошлого и глагола 有.', ex: '我不去。 / 我没有钱。 (Я не пойду. / У меня нет денег.)' },
+    { head: '6. Счётное слово 个 (gè):', body: 'Ставится между числом и существительным.', ex: '三个苹果 / 一个人 (три яблока / один человек)' }
+  ];
+
+  const html = rules.map(r =>
+    svgTag('div', { class: 'gram-item' },
+      svgTag('b', {}, r.head) + ' ' + r.body + svgTag('br') + svgTag('i', {}, r.ex)
+    )
+  ).join('');
+
+  showModal({
+    title: curLang === 'en' ? '📘 Quick HSK 1 Grammar' : '📘 Краткая грамматика HSK 1',
+    html: html
+  });
+}
+
+function shareResult() {
+  const fallbackShare = () => {
+    const title = curLang === 'en' ? 'Panda & Cats (HSK 1)' : 'Панда и Коты (HSK 1)';
+    if (navigator.share) {
+      navigator.share({ title: title, text: lastShareText }).catch(() => {});
+    } else {
+      if (navigator.clipboard) navigator.clipboard.writeText(lastShareText).catch(() => {});
+      showModal({
+        title: curLang === 'en' ? '📤 Share Result' : '📤 Поделиться результатом',
+        text: curLang === 'en' ? 'Copy this text and send it to friends:' : 'Скопируй текст и отправь друзьям:',
+        input: lastShareText,
+        selectAll: true
+      });
+    }
+  };
+
+  if (window.vkBridge) {
+    vkBridge.send('VKWebAppShowWallPostBox', {
+      message: lastShareText
+    }).catch(fallbackShare);
+  } else {
+    fallbackShare();
+  }
+}
+// === КОНЕЦ БЛОКА 23 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 24 ИЗ 25: ЭКСПОРТ, ИМПОРТ, СБРОС ПРОГРЕССА И ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (RU/EN) ===
+function exportSave() {
+  const data = { coins, unlockedCats, levelStars, dailyBest, streakDays };
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+  showModal({
+    title: curLang === 'en' ? '💾 Save Code' : '💾 Код сохранения',
+    text: curLang === 'en'
+      ? 'Copy this code and keep it in your notes so you never lose your progress:'
+      : 'Скопируй этот код и сохрани в заметки, чтобы не потерять прогресс:',
+    input: code,
+    selectAll: true
+  });
+}
+
+function importSave() {
+  showModal({
+    title: curLang === 'en' ? '📥 Restore Progress' : '📥 Восстановить прогресс',
+    text: curLang === 'en' ? 'Paste your previously saved code:' : 'Вставь ранее сохранённый код:',
+    input: '',
+    showCancel: true,
+    okText: curLang === 'en' ? 'Load' : 'Загрузить',
+    onOk: (val) => {
+      if (!val || !val.trim()) return;
+      try {
+        const data = JSON.parse(decodeURIComponent(escape(atob(val.trim()))));
+        if (typeof data.coins === 'number') coins = data.coins;
+        if (Array.isArray(data.unlockedCats)) unlockedCats = data.unlockedCats;
+        if (data.levelStars && typeof data.levelStars === 'object') levelStars = data.levelStars;
+        if (typeof data.dailyBest === 'number') dailyBest = data.dailyBest;
+        if (typeof data.streakDays === 'number') streakDays = data.streakDays;
+        saveCoins();
+        storeSet('panda_cats_v1', JSON.stringify(unlockedCats));
+        storeSet('panda_stars_v1', JSON.stringify(levelStars));
+        storeSet('panda_daily_best_v1', dailyBest);
+        storeSet('panda_streak_v1', streakDays);
+        initMenu();
+        showModal({
+          title: curLang === 'en' ? '✅ Restored!' : '✅ Готово!',
+          text: curLang === 'en'
+            ? 'Your coins, stars, streak, and unlocked cats have been restored.'
+            : 'Твои монеты, звёзды, серия и коты успешно восстановлены.'
+        });
+      } catch (e) {
+        showModal({
+          title: curLang === 'en' ? '❌ Error' : '❌ Ошибка',
+          text: curLang === 'en'
+            ? 'Invalid save code. Make sure you copied the entire string.'
+            : 'Неверный код сохранения. Проверь, что скопировал его целиком.'
+        });
+      }
+    }
+  });
+}
+
+function resetSave() {
+  showModal({
+    title: curLang === 'en' ? '🗑 Reset Progress?' : '🗑 Сбросить прогресс?',
+    text: curLang === 'en'
+      ? 'All coins, stars, daily streak, and unlocked cats will be permanently deleted.'
+      : 'Все монеты, звёзды, серия дней и открытые коты будут удалены без возможности отмены.',
+    showCancel: true,
+    okText: curLang === 'en' ? 'Reset' : 'Сбросить',
+    onOk: () => {
+      coins = 0; unlockedCats = []; levelStars = {}; dailyBest = 0; streakDays = 1;
+      saveCoins();
+      storeSet('panda_cats_v1', '[]');
+      storeSet('panda_stars_v1', '{}');
+      storeSet('panda_daily_best_v1', 0);
+      storeSet('panda_streak_v1', 1);
+      initMenu();
+    }
+  });
+}
+
+function openPrivacy() {
+  const paras = curLang === 'en' ? [
+    { b: 'Panda & Cats — Chinese HSK 1', text: ' is a free educational game for VKontakte covering all 152 essential words of the HSK 1 standard.' },
+    { b: 'Privacy:', text: ' The app does not collect, store on external servers, or share any personal user data. All progress (coins, unlocked cats, daily goal, streak, and stars) is stored strictly locally on your device.' },
+    { b: 'Audio & Pronunciation:', text: ' Built-in audio files and the device system Text-to-Speech (TTS) engine are used for pronunciation.' },
+    { b: 'Author & Lessons:', text: ' nikolayw@bk.ru • VK: ' + vkUrl }
+  ] : [
+    { b: '«Панда и Коты — Китайский HSK 1»', text: ' — бесплатная обучающая мини-игра ВКонтакте по базовой лексике китайского языка (152 слова стандарта HSK 1).' },
+    { b: 'Конфиденциальность:', text: ' приложение не собирает, не хранит на сторонних серверах и не передаёт третьим лицам персональные данные пользователей. Весь игровой прогресс (монеты, открытые карточки, цель дня, серия дней и звёзды) сохраняется исключительно локально в памяти вашего устройства.' },
+    { b: 'Озвучивание слов:', text: ' для воспроизведения произношения используются встроенные аудиофайлы приложения и системный синтезатор речи (TTS) вашего устройства.' },
+    { b: 'Автор и занятия:', text: ' nikolayw@bk.ru • ВКонтакте: ' + vkUrl }
+  ];
+
+  const html = paras.map(p => svgTag('p', {}, svgTag('b', {}, p.b) + p.text)).join('');
+  showModal({
+    title: curLang === 'en' ? 'About App & Privacy Policy' : 'О приложении и конфиденциальность',
+    html: html
+  });
+}
+// === КОНЕЦ БЛОКА 24 ИЗ 25 ===
+
+// === НАЧАЛО БЛОКА 25 ИЗ 25: ИНИЦИАЛИЗАЦИЯ VK BRIDGE, КНОПКИ АВТОРА ВК, ПРИВЯЗКА ИНТЕРФЕЙСА И ЗАПУСК ===
+function initVKBridge() {
+  try {
+    if (window.vkBridge && typeof vkBridge.send === 'function') {
+      vkBridge.send('VKWebAppInit').catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function openExternal(url) {
+  if (!url) return;
+  try {
+    const w = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!w) window.location.href = url;
+  } catch (e) {
+    window.location.href = url;
+  }
+}
+
+function goMenu() {
+  clearInterval(timer);
+  initMenu();
+  showScreen('menu-screen');
+}
+
+function toggleFullscreen() {
+  const doc = document;
+  const el = doc.documentElement;
+  if (!doc.fullscreenElement && !doc.webkitFullscreenElement) {
+    if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else {
+    if (doc.exitFullscreen) doc.exitFullscreen().catch(() => {});
+    else if (doc.webkitExitFullscreen) doc.webkitExitFullscreen();
+  }
+}
+
+function bindExternalLinks() {
+  const vkButtons = ['vk-tutor-menu', 'vk-tutor-end'];
+  vkButtons.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.href = vkUrl;
+    el.onclick = (e) => {
+      e.preventDefault();
+      openExternal(vkUrl);
+    };
+  });
+}
+
+function showWelcomeOnboarding() {
+  if (storeGet('panda_onboard_v1', '0') === '1') return;
+  storeSet('panda_onboard_v1', '1');
+  setTimeout(() => {
+    showModal({
+      title: curLang === 'en' ? '🐼 Welcome to Panda & Cats!' : '🐼 Добро пожаловать в «Панда и Коты»!',
+      text: curLang === 'en'
+        ? 'Help Courier Panda deliver dumplings! Tap 📖 on any level to study and listen to HSK 1 words, then tap ▶ Play to outrun sneaky cats and unlock all 19 collectible cats!'
+        : 'Помоги Курьеру Панде доставить пельмени! Нажми 📖 на любом уровне, чтобы послушать слова HSK 1, а затем нажми ▶ Играть, чтобы обогнать хитрых котов и собрать коллекцию из 19 котиков!',
+      okText: curLang === 'en' ? 'Let\'s Go! 🛵' : 'Поехали! 🛵'
+    });
+  }, 300);
+}
+
+// Привязка всех кнопок интерфейса
+document.getElementById('lang-toggle-btn').onclick = toggleLanguage;
+document.getElementById('fullscreen-toggle-btn').onclick = toggleFullscreen;
+document.getElementById('music-toggle-menu').onclick = toggleMusic;
+document.getElementById('music-toggle-game').onclick = toggleMusic;
+document.getElementById('buy-milk').onclick = () => buyBoost('milk');
+document.getElementById('buy-time').onclick = () => buyBoost('time');
+document.getElementById('btn-daily-start').onclick = () => startLevel(-2);
+document.getElementById('btn-mix-start').onclick = () => startLevel(-1);
+document.getElementById('hardcore-toggle').onclick = toggleHardcore;
+document.getElementById('btn-album-start').onclick = openAlbum;
+document.getElementById('btn-builder-start').onclick = startBuilder;
+document.getElementById('btn-grammar-start').onclick = openGrammar;
+document.getElementById('btn-vk-invite-menu').onclick = inviteFriendsVK;
+document.getElementById('btn-vk-invite-end').onclick = inviteFriendsVK;
+document.getElementById('btn-export-save').onclick = exportSave;
+document.getElementById('btn-import-save').onclick = importSave;
+document.getElementById('btn-reset-save').onclick = resetSave;
+document.getElementById('btn-privacy').onclick = openPrivacy;
+
+document.getElementById('btn-study-play').onclick = () => startLevel(currentLvlIdx);
+document.getElementById('btn-back-study').onclick = goMenu;
+document.getElementById('btn-back-game').onclick = goMenu;
+document.getElementById('btn-back-album').onclick = goMenu;
+document.getElementById('btn-back-builder').onclick = goMenu;
+
+document.getElementById('q-card-box').onclick = () => {
+  if (currentTarget && currentTarget.hz) speakZh(currentTarget.hz);
+};
+
+document.getElementById('btn-retry-mistakes').onclick = () => startLevel(-3);
+document.getElementById('btn-restart-end').onclick = () => startLevel(currentLvlIdx);
+document.getElementById('btn-share-end').onclick = shareResult;
+document.getElementById('btn-album-end').onclick = openAlbum;
+document.getElementById('btn-menu-end').onclick = goMenu;
+
+// Инициализация VK Bridge и запуск приложения
+initVKBridge();
+bindExternalLinks();
+initMenu();
+checkDailyStreak();
+showWelcomeOnboarding();
+// === КОНЕЦ БЛОКА 25 ИЗ 25 ===
+</script>
+</body>
+</html>
